@@ -6,9 +6,7 @@
 [![CodeQL](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/bs1gr/AUT_MIEEK_SMS?sort=semver)](https://github.com/bs1gr/AUT_MIEEK_SMS/releases)
 ---
-<img width="909" height="909" alt="AUT_Logo" src="https://github.com/user-attachments/assets/bf6788ca-939c-46d3-b0f0-f1cf1e764802" />
----
----
+<img width="454" height="454" alt="AUT_Logo" src="https://github.com/user-attachments/assets/bf6788ca-939c-46d3-b0f0-f1cf1e764802" />
 
 ## What Is SMS?
 
