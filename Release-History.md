@@ -6,13 +6,24 @@
 
 ## Current Release
 
-**v1.18.32** — June 21, 2026
+**v1.18.34** — June 26, 2026
 
-- 8 CI/CD workflow correctness bugs fixed (post-v1.18.31 audit)
-- E2E: all page navigation paths corrected for HashRouter
-- Android: release signing configured
-- i18n: 43 missing analytics keys added to `el/` namespace
-- ruff pinned to exact version (prevents WinError 5 on Windows upgrade)
+- Android: fixed student card layout overlap in Greek — replaced VirtualList (broken with expandable rows) with plain `<ul>`; switched action buttons to `grid grid-cols-2` so long Greek labels ("Προβολή Επίδοσης", "Επεξεργασία") never overflow into adjacent cards
+- Android: View Performance expanded section no longer mispositioned due to fixed-height virtualizer
+- Android: Tailscale server card added; CORS fixed for Capacitor WebView (`allow_origins` includes `capacitor://localhost`)
+- Android: cleartext HTTP allowed via `network_security_config.xml` for Tailscale / LAN backend connections
+- CI: `.backend.port` runtime file added to `.gitignore`
+
+---
+
+## v1.18.33 — June 25, 2026
+
+- **Security hardening** (20+ findings): bcrypt migration, CSP + HSTS headers, token stored in-memory only, deps pinned, aioredis removed, exempt-email defaults cleared
+- **Build**: removed per-feature `manualChunks` — eliminated Rollup circular-chunk TDZ crash in production bundle
+- **E2E**: removed `sms-e2e-login` production backdoor; replaced with `addInitScript` + cookie auth
+- **Android**: standalone local mode added; mobile API calls fixed; keystore rotated (new PKCS12, RSA-2048)
+- **CI**: Android build upgraded to Java 21 (capacitor-android requirement); APK added to release pipeline
+- **CLAUDE.md**: protected from workspace cleanup relocation; restored to repo root
 
 ---
 
@@ -20,6 +31,8 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| **v1.18.34** | Jun 2026 | Android layout fix · Tailscale CORS · Greek card overflow resolved |
+| **v1.18.33** | Jun 2026 | Security hardening · TDZ fix · Android APK in CI · E2E backdoor removed |
 | **v1.18.32** | Jun 2026 | CI audit · E2E HashRouter fix · 43 i18n keys |
 | **v1.18.31** | Jun 2026 | Docker stack restored · Android signed APK · esbuild fix |
 | **v1.18.30** | Jun 2026 | Checkpoint: 31 releases archived · 25 CVEs resolved |
@@ -57,7 +70,7 @@ The `release-asset-sanitizer.yml` workflow automatically removes any asset not o
 Every installer is signed with the **AUT MIEEK** Authenticode certificate:
 
 ```powershell
-Get-AuthenticodeSignature .\SMS_Installer_1.18.31.exe
+Get-AuthenticodeSignature .\SMS_Installer_1.18.34.exe
 # Status              : Valid
 # SignerCertificate   : CN=AUT MIEEK, O=AUT MIEEK, L=Limassol, C=CY
 # TimeStamperCertificate: DigiCert SHA2 Assured ID Timestamping CA
@@ -65,8 +78,8 @@ Get-AuthenticodeSignature .\SMS_Installer_1.18.31.exe
 
 Verify SHA256 integrity:
 ```powershell
-$expected = Get-Content .\SMS_Installer_1.18.31.exe.sha256
-$actual = (Get-FileHash .\SMS_Installer_1.18.31.exe -Algorithm SHA256).Hash
+$expected = Get-Content .\SMS_Installer_1.18.34.exe.sha256
+$actual = (Get-FileHash .\SMS_Installer_1.18.34.exe -Algorithm SHA256).Hash
 if ($expected -eq $actual) { "MATCH" } else { "MISMATCH" }
 ```
 

@@ -1,6 +1,6 @@
 # Student Management System — Wiki
 
-**Version**: v1.18.32 &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
+**Version**: v1.18.34 &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
 
 [![CI/CD Pipeline](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml)
 [![CodeQL](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml)
@@ -56,7 +56,7 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 
 ---
 
-## Key Metrics (v1.18.32)
+## Key Metrics (v1.18.34)
 
 | Metric | Value |
 |---|---|
@@ -70,9 +70,9 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 | ORM models | 15 |
 | CI/CD workflows | 38 |
 | Open security alerts | **0** |
-| Published releases | 32 |
-| Installer size (v1.18.31) | 97 MB (signed) |
-| Android APK size | 5.13 MB (signed) |
+| Published releases | 34 |
+| Installer size (v1.18.34) | 97 MB (signed) |
+| Android APK size | ~5 MB (signed) |
 
 ---
 
@@ -86,6 +86,13 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
    - **Lite** (`SMS_Lite.exe`) — standalone, no Docker needed
    - **Docker** — full production stack
 4. Default login: `admin@example.com` / `YourSecurePassword123!` *(change immediately)*
+
+### Android (Capacitor APK)
+
+1. Download `SMS_Android_<version>.apk` from [GitHub Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases/latest)
+2. Enable **Install unknown apps** on your Android device
+3. Tap the APK to install
+4. On first launch, select your server: **Tailscale** (remote) or **LAN** (local network)
 
 ### Developers
 

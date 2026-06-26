@@ -27,4 +27,4 @@
 
 ---
 
-**v1.18.32** · [Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases) · [Issues](https://github.com/bs1gr/AUT_MIEEK_SMS/issues)
+**v1.18.34** · [Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases) · [Issues](https://github.com/bs1gr/AUT_MIEEK_SMS/issues)
