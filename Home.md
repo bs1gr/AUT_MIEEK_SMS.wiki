@@ -1,6 +1,6 @@
 # Student Management System — Wiki
 
-**Version**: v1.18.34 &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
+**Version**: v1.18.38 &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
 
 [![CI/CD Pipeline](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml)
 [![CodeQL](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml)
@@ -56,7 +56,7 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 
 ---
 
-## Key Metrics (v1.18.34)
+## Key Metrics (v1.18.38)
 
 | Metric | Value |
 |---|---|
@@ -70,9 +70,9 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 | ORM models | 15 |
 | CI/CD workflows | 38 |
 | Open security alerts | **0** |
-| Published releases | 34 |
-| Installer size (v1.18.34) | 97 MB (signed) |
-| Android APK size | ~5 MB (signed) |
+| Published releases | 38 |
+| Installer size (v1.18.38) | 93 MB (signed) |
+| Android APK size | ~3.3 MB (signed) |
 
 ---
 
