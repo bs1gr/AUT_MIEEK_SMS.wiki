@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.46<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->22 September 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.47<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->24 September 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.47 — 24 September 2026
+
+- **Bug Fixes** — Require authentication on SMS_Lite's API *(lite, security)*
+
 ### v1.18.46 — 22 September 2026
 
 - **Bug Fixes** — Stop SMS_Lite deleting its own install on shutdown *(lite)*
@@ -73,11 +77,6 @@
 
 - **Bug Fixes** — Make infra/installer/windows/dist/SMS_Lite the single canonical SMS_Lite build path *(installer)*
 - **Bug Fixes** — Check onedir SMS_Lite output path in release workflow *(ci)*
-
-### v1.18.39 — 8 September 2026
-
-- **Bug Fixes** — URL-encode QNAP credentials in SMS_Lite DATABASE_URL construction (#228)
-- **Bug Fixes** — Switch SMS_Lite to onedir PyInstaller build, no UPX *(lite)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -86,6 +85,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.47 | Sep 2026 | Require authentication on SMS_Lite's API |
 | v1.18.46 | Sep 2026 | SMS_Lite no longer deletes its own installation on shutdown (it worked once, then never again) |
 | v1.18.45 | Sep 2026 | SMS_Lite semester-archive router bundled · restore/static paths confined (CodeQL) · one request for a student's courses |
 | v1.18.44 | Sep 2026 | Real PostgreSQL restore of data-only backups without `psql` · restore can no longer run backup data as SQL · E2E tests that can actually fail |
