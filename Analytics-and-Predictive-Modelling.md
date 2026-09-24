@@ -10,7 +10,7 @@ The analytics layer has three major components:
 
 1. **AnalyticsService** — institution-wide aggregates and per-student transcripts
 2. **PredictiveAnalyticsService** — linear regression trend forecasting and risk scoring (pure Python, no ML framework)
-3. **Custom Dashboard Builder** — interactive 5-step wizard with 8 chart types, saved dashboards, and drill-down
+3. **Custom Dashboards** — named dashboards assembled from 10 chart panels, saved per user, with drill-down
 
 ---
 
@@ -127,42 +127,40 @@ Each response also includes a recommended **intervention strategy** string.
 
 ---
 
-## Custom Dashboard Builder
+## Analytics Dashboard
+
+`src/frontend/src/features/analytics/`: `AnalyticsDashboard` with a filter bar, a class view, and a student view (`AnalyticsClassView`, `AnalyticsStudentView`). The charts are in `AnalyticsCharts`.
+
+## Custom Dashboards
 
 `src/frontend/src/features/dashboard/`
 
-A 5-step interactive wizard for building and saving personalised analytics views:
+`DashboardManager` lists a user's saved dashboards. `CreateEditDashboardDialog` creates or edits one: a **name**, an optional **description**, and a selection of chart panels:
 
-| Step | Component | Description |
-|---|---|---|
-| 1 | `ChartTypeSelector` | Choose from 8 chart types (below) |
-| 2 | `DataSeriesPicker` | Select data dimensions: grades, attendance, GPA, performance |
-| 3 | `FilterConfiguration` | Date ranges, course filters, academic year |
-| 4 | `ReportPreview` | Live preview with Recharts components |
-| 5 | `ReportTemplate` | Save with title, description, favourite flag |
-
-### Supported Chart Types
-
-| Type | Use case |
+| Panel | Shows |
 |---|---|
-| Bar | Comparative grade distributions |
-| Line | Grade trends over time |
-| Pie | Category composition |
-| Area | Attendance coverage |
-| Scatter | Grade vs. attendance correlation |
-| Heatmap | Risk matrix visualisation |
-| Treemap | Course-by-course credit weighted view |
-| Boxplot | Grade spread and outlier detection |
+| Performance | Performance overview |
+| Grade distribution | Spread of grades |
+| Attendance | Attendance rates |
+| Trend | Grades over time |
+| Student status (pie) | Composition of student statuses |
+| Scatter plot | Grade vs. attendance correlation |
+| Heatmap | Risk / density matrix |
+| Sankey | Flows between categories |
+| Treemap | Weighted course view |
+| Box plot | Grade spread and outliers |
 
-All chart types are bilingual — axis labels, tooltips, and legends switch between EN and EL with the global language toggle.
+The dashboard is rendered by `EnhancedDashboardView` with Recharts. All labels, tooltips, and legends follow the global EN/EL language toggle.
+
+In v1.18.42, the earlier multi-step builder prototype (`CustomReportBuilder`, `ChartTypeSelector`) was removed as dead code. It had never been reachable from the UI.
 
 ### Drill-Down
 
-`ChartDrillDown.tsx` intercepts click events on any Recharts data point and navigates to a detail sub-view for that course, student, or time period.
+`ChartDrillDown.tsx` handles clicks on chart data points and opens a detail view for that course, student, or time period.
 
 ### Saved Dashboards
 
-Dashboards persist to the backend via `DashboardService` and are loaded via the `useDashboards` React hook. Users can favourite, duplicate, or delete saved configurations.
+Dashboards persist to the backend (`CustomDashboard` model, `/api/v1/dashboards`) and load through the `useDashboards` hook. Users can create, edit, and delete them. The in-app Help page has a Custom Dashboards section (v1.18.42), and the `custom-dashboards.spec.ts` E2E spec covers the full lifecycle.
 
 ---
 
@@ -172,13 +170,12 @@ Dashboards persist to the backend via `DashboardService` and are loaded via the 
 
 | Format | Library | Notes |
 |---|---|---|
-| PDF | reportlab 4.x | **DejaVuSans TTF** registered for Unicode Greek rendering |
-| Excel | openpyxl 3.x | Styled headers, table formatting, multiple sheets |
-| CSV | stdlib `csv` | UTF-8 BOM for Windows Excel compatibility |
+| PDF | reportlab 4.4 | **DejaVuSans TTF** registered for Unicode Greek rendering |
+| Excel | openpyxl 3.1 | Styled headers, table formatting, multiple sheets |
 
-The PDF path registers DejaVuSans TTF at startup. If the font file is absent, it falls back to Helvetica with a warning — this was the root cause of the early "black squares" issue with Greek PDF exports (resolved in v1.18.25+).
+The PDF path registers the DejaVuSans TTF at start-up. If the font file is missing, it falls back to Helvetica and logs a warning. That fallback caused the early "black squares" problem with Greek PDF exports.
 
-Both PDF and Excel exports honour the `lang` parameter: passing `lang=el` produces a fully Greek-language document with Greek column headers, labels, and summary strings.
+Both exports take a `language` query parameter. With `language=el`, the column headers, labels, and summary strings are all in Greek. CSV exports of students and custom reports are covered in [[Reporting-and-Export]].
 
 ---
 
@@ -191,8 +188,14 @@ Both PDF and Excel exports honour the `lang` parameter: passing `lang=el` produc
 | `GET` | `/analytics/student/{id}/summary` | Lightweight student metrics |
 | `GET` | `/analytics/dashboard` | Institution-wide dashboard aggregates |
 | `GET` | `/analytics/lookups` | Student/course lists for UI selectors |
-| `GET` | `/analytics/export/pdf` | Bilingual PDF analytics report |
-| `GET` | `/analytics/export/excel` | Styled Excel workbook |
+| `GET` | `/analytics/student/{id}/performance` · `/trends` · `/attendance` | Per-student detail series |
+| `GET` | `/analytics/course/{cid}/students-comparison` · `/grade-distribution` | Per-course comparisons |
+| `GET` | `/analytics/predictive/student` | Trend prediction + risk score for a student |
+| `GET` | `/analytics/predictive/class/{id}/risk-assessment` · `/at-risk-students` | Class-level risk |
+| `GET` | `/analytics/predictive/course/{cid}` | Course-level predictions |
+| `POST` | `/analytics/export/pdf` | Bilingual PDF analytics report |
+| `POST` | `/analytics/export/excel` | Styled Excel workbook |
+| `DELETE` | `/analytics/cache/clear` (+ `/cache/student/{id}`, `/cache/course/{cid}`) | Invalidate cached analytics |
 
 ---
 
@@ -204,12 +207,13 @@ src/backend/tests/test_analytics_export_service.py      PDF, Excel, CSV generati
 src/backend/tests/test_predictive_analytics_service.py  OLS trend, attendance, risk
 src/backend/tests/test_routers_analytics.py             REST endpoint contracts
 
-src/frontend/src/features/dashboard/components/__tests__/AnalyticsDashboard.test.tsx
+src/frontend/src/features/analytics/components/__tests__/AnalyticsDashboard.test.tsx
 src/frontend/src/features/dashboard/components/__tests__/PredictiveAnalyticsPanel.test.tsx
+src/frontend/src/features/dashboard/components/__tests__/CreateEditDashboardDialog.test.tsx
 src/frontend/src/features/dashboard/hooks/__tests__/useDashboards.test.tsx
 ```
 
-All passing on commit `d7f4ab762` (June 19, 2026). Total: **914 backend + 1,939 frontend** tests green.
+All of these run in CI on every push. See [[Quality-Assurance]] for current suite sizes.
 
 ---
 

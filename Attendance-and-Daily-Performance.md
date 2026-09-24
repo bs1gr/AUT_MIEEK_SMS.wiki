@@ -71,8 +71,10 @@ Queue is drained to the API (in submission order)
          └─ Server conflict → item discarded + warning notification
 ```
 
+The save, offline-sync, and autosave logic lives in the `useAttendanceSaveSync` hook (extracted from `AttendanceView` in v1.18.37 and covered by its own tests). Since v1.18.42, save errors and course-selection messages in the calendar are translated for Greek users instead of appearing as raw English toasts.
+
 The same offline-first pattern is implemented for:
-- **Grade submission** (`offlineGradesQueue.ts`)
+- **Grade submission** (`offlineGradesQueue.ts`, driven by the `useGradeEntrySync` hook)
 - **Student record updates** (online sync on reconnect)
 
 A visual **Offline Banner** appears at the top of the UI whenever the browser loses connectivity, so teachers always know when they are in offline mode.
@@ -113,11 +115,18 @@ Added in v1.18.21: weighted special participation options with custom scoring di
 
 | Method | Path | Permission | Description |
 |---|---|---|---|
-| `POST` | `/attendance/` | `attendance:edit` | Mark single attendance record |
-| `GET` | `/attendance/` | `students:view` | List attendance with filters |
+| `POST` | `/attendance/` | `attendance:edit` | Mark a single attendance record |
+| `GET` | `/attendance/` | `attendance:view` | List attendance with filters |
+| `GET` | `/attendance/{id}` | `attendance:view` | Read one record |
+| `GET` | `/attendance/student/{student_id}` | `students:view` (self-access allowed) | A student's attendance |
+| `GET` | `/attendance/course/{course_id}` | `courses:view` | A course's attendance |
+| `GET` | `/attendance/date/{date}/course/{course_id}` | `attendance:view` | One session (calendar cell) |
+| `GET` | `/attendance/stats/student/{sid}/course/{cid}` | `students:view` | Attendance statistics |
 | `PUT` | `/attendance/{id}` | `attendance:edit` | Update attendance status |
-| `DELETE` | `/attendance/{id}` | `attendance:edit` | Soft-delete attendance record |
-| `POST` | `/attendance/bulk` | `attendance:edit` | Bulk mark for entire class |
+| `DELETE` | `/attendance/{id}` | `attendance:delete` | Soft-delete an attendance record |
+| `POST` | `/attendance/bulk/create` | `attendance:edit` | Bulk mark for an entire class |
+
+All paths are under `/api/v1`.
 
 ---
 

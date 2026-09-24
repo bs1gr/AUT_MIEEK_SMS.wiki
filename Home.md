@@ -1,6 +1,6 @@
 # Student Management System — Wiki
 
-**Version**: v1.18.38 &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
+**Version**: <!-- wiki-sync:version -->v1.18.46<!-- /wiki-sync:version --> (released <!-- wiki-sync:release-date -->22 September 2026<!-- /wiki-sync:release-date -->) &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
 
 [![CI/CD Pipeline](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml)
 [![CodeQL](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml)
@@ -10,11 +10,11 @@
 
 ## What Is SMS?
 
-SMS is a **bilingual (English/Greek) academic administration platform** built for post-secondary technical education. It manages the full student lifecycle: enrolment, grading, attendance, analytics, and reporting — across four deployment modes from a teacher's Windows laptop to a campus NAS.
+SMS is a **bilingual (English/Greek) academic administration platform** built for post-secondary technical education. It manages the full student lifecycle: enrolment, grading, attendance, analytics, and reporting — from a teacher's Windows laptop (Lite edition), through a Docker server, to an Android phone, optionally sharing one PostgreSQL database hosted on a campus QNAP NAS.
 
 ```
-2,935 automated tests passing  ·  914 backend  ·  1,939 frontend  ·  82 E2E
-38 GitHub Actions workflows    ·  0 open security alerts (Dependabot + CodeQL)
+~3,150 automated tests  ·  ~1,120 backend  ·  ~1,940 frontend  ·  88 E2E
+37 GitHub Actions workflows  ·  0 open security alerts (Dependabot + CodeQL)
 ```
 
 ---
@@ -29,13 +29,13 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 | Dashboards, trend prediction, risk scoring | [[Analytics-and-Predictive-Modelling]] |
 | Roles, permissions, endpoint guards | [[Role-Based-Access-Control]] |
 | Attendance tracking, offline queue | [[Attendance-and-Daily-Performance]] |
-| PDF/Excel/CSV export, custom reports | [[Reporting-and-Export]] |
-| Native, Docker, Lite EXE, Android APK | [[Deployment-Modes]] |
+| PDF/Excel/CSV export, custom reports, backups | [[Reporting-and-Export]] |
+| Native, Docker, Lite, QNAP, Android APK | [[Deployment-Modes]] |
 | EN/EL translation enforcement | [[Internationalisation]] |
 | Test suite, evidence, batch runner | [[Quality-Assurance]] |
-| 38 workflows, pre-commit gate | [[CI-CD-Pipeline]] |
+| Workflows, pre-commit gate, release chain | [[CI-CD-Pipeline]] |
 | Auth, input validation, CVE policy | [[Security]] |
-| Release milestones, version table | [[Release-History]] |
+| Release notes, milestones, version table | [[Release-History]] |
 
 ---
 
@@ -43,36 +43,39 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 
 | Layer | Technology |
 |---|---|
-| Backend API | FastAPI 0.115 · Python 3.13 |
-| ORM / Migrations | SQLAlchemy 2 · Alembic |
-| Database | SQLite (dev/Lite) · PostgreSQL 16 (Docker/QNAP) |
-| Frontend | React 18 · Vite 7 · TypeScript 5 (strict) |
-| i18n | react-i18next 14 (EN + EL) |
-| Charts | Recharts 2 |
-| Tests | pytest 8 · Vitest 4 · Playwright 1.48 |
-| Packaging | Inno Setup 6 · PyInstaller · Capacitor 6 (Android) |
-| CI/CD | GitHub Actions (38 workflows) |
-| Monitoring | Prometheus · Grafana · Loki (Docker-only) |
+| Backend API | FastAPI 0.136 · Starlette 1.3 · Python 3.13 |
+| ORM / Migrations | SQLAlchemy 2.0 · Alembic 1.17 |
+| Database | SQLite (dev / Lite fallback) · PostgreSQL 16 (Docker / QNAP) |
+| Frontend | React 19 · Vite 7 · TypeScript 5.9 (strict) |
+| i18n | i18next 25 · react-i18next 16 (EN + EL) |
+| Charts | Recharts 3 |
+| Tests | pytest 9 · Vitest 4 · Playwright 1.48 |
+| Packaging | Inno Setup 6 · PyInstaller (onedir) · Capacitor 7 (Android) |
+| CI/CD | GitHub Actions (37 workflows) |
+| Monitoring | Prometheus · Grafana · Loki · Alertmanager (Docker-only) |
 
 ---
 
-## Key Metrics (v1.18.38)
+## Key Metrics
+
+Release facts below are updated automatically after every release by the `wiki-sync` workflow. Code and test counts are maintained by hand and were last checked for v1.18.46.
 
 | Metric | Value |
 |---|---|
-| Backend tests | 914 |
-| Frontend tests | 1,939 |
-| E2E tests | 82 |
-| Total automated tests | **2,935** |
-| Type-checked backend files | 191 (0 mypy errors) |
-| API route modules | 42 |
-| Service classes | 38 |
-| ORM models | 15 |
-| CI/CD workflows | 38 |
+| Current release | <!-- wiki-sync:version -->v1.18.46<!-- /wiki-sync:version --> |
+| Windows installer size | <!-- wiki-sync:installer-size -->76 MB<!-- /wiki-sync:installer-size --> (Authenticode-signed) |
+| Android APK size | <!-- wiki-sync:apk-size -->4.0 MB<!-- /wiki-sync:apk-size --> (signed) |
+| Backend tests | ~1,120 (1,089 passed + 30 Postgres-only skipped in the last CI run) |
+| Frontend tests | ~1,940 (124 test files) |
+| E2E tests | 88 (16 Playwright specs) |
+| mypy | 0 errors |
+| API router modules | 41 |
+| Service modules | 42 |
+| ORM models | 28 |
+| Frontend feature domains | 15 |
+| CI/CD workflows | 37 |
 | Open security alerts | **0** |
-| Published releases | 38 |
-| Installer size (v1.18.38) | 93 MB (signed) |
-| Android APK size | ~3.3 MB (signed) |
+| Published releases | 48 |
 
 ---
 
@@ -80,19 +83,19 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 
 ### End Users (Windows)
 
-1. Download the latest installer from [GitHub Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases/latest)
-2. Right-click → **Run as Administrator**
+1. Download `SMS_Installer_<version>.exe` from [GitHub Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases/latest)
+2. Right-click → **Run as Administrator** (the installer is signed by *AUT MIEEK*)
 3. Choose edition:
-   - **Lite** (`SMS_Lite.exe`) — standalone, no Docker needed
+   - **Native Lite** — standalone, no Docker needed. The setup wizard asks whether to connect to the shared **QNAP PostgreSQL** database (recommended) or use a **local SQLite** database
    - **Docker** — full production stack
-4. Default login: `admin@example.com` / `YourSecurePassword123!` *(change immediately)*
+4. Lite default login: `admin@sms-lite.app` / `AdminPassword123!` — *change it immediately*
 
 ### Android (Capacitor APK)
 
 1. Download `SMS_Android_<version>.apk` from [GitHub Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases/latest)
 2. Enable **Install unknown apps** on your Android device
 3. Tap the APK to install
-4. On first launch, select your server: **Tailscale** (remote) or **LAN** (local network)
+4. On first launch, choose your server (**Tailscale** for remote access, or **LAN**). The server and sign-in are stored in Android's persistent storage, so they survive the system clearing the app's cache (fixed in v1.18.42)
 
 ### Developers
 
@@ -103,15 +106,15 @@ SMS is a **bilingual (English/Greek) academic administration platform** built fo
 # Start dev server (FastAPI :8000 + Vite :5173)
 .\infra\scripts\dev\NATIVE.ps1 -Start
 
-# Run tests safely
+# Run tests safely (never run the full pytest suite directly)
 .\infra\scripts\testing\RUN_TESTS_BATCH.ps1
 
 # Pre-commit gate
 .\infra\scripts\ops\COMMIT_READY.ps1 -Quick
 ```
 
-See [[Deployment-Modes]] for the full comparison of all four deployment profiles.
+See [[Deployment-Modes]] for the full comparison of all deployment profiles.
 
 ---
 
-*This wiki was generated from the project's [technical monograph](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/docs/ACADEMIC_PRESENTATION.md) (June 2026).*
+*This wiki was originally generated from the project's [technical monograph](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/docs/ACADEMIC_PRESENTATION.md) (June 2026) and fully re-verified against the code for v1.18.46 (September 2026).*

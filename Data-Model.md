@@ -6,7 +6,17 @@
 
 ## Overview
 
-The persistence layer uses **15 SQLAlchemy ORM models**. All mutable entities extend `SoftDeleteMixin`, which adds a nullable `deleted_at` timestamp. Deleted records are hidden from all application queries but are retained in the database for audit purposes.
+The persistence layer uses **28 SQLAlchemy ORM models** in `src/backend/models.py`. The academic core entities extend `SoftDeleteMixin`, which adds a nullable `deleted_at` timestamp. Deleted records are hidden from application queries but kept in the database for audit purposes. Schema changes are made **only** with Alembic migrations.
+
+| Area | Models |
+|---|---|
+| Academic core | `Student`, `Course`, `CourseEnrollment`, `Grade`, `Attendance`, `DailyPerformance`, `Highlight`, `StudentCoursePerformance` |
+| Semester archive | `SemesterArchiveExport` |
+| Users & auth | `User`, `RefreshToken`, `AuditLog` |
+| RBAC | `Role`, `Permission`, `RolePermission`, `UserRole`, `UserPermission` |
+| Notifications | `Notification`, `NotificationPreference` |
+| Import / export | `ImportJob`, `ImportRow`, `ExportJob`, `ImportExportHistory` |
+| Search & reporting | `SavedSearch`, `Report`, `ReportTemplate`, `GeneratedReport`, `CustomDashboard` |
 
 ---
 
@@ -153,9 +163,12 @@ When a course evaluation rule specifies `multiplier > 1.0` for a category, Daily
 | Model | Purpose |
 |---|---|
 | `Permission` | `resource:action` string (e.g., `grades:edit`) |
-| `Role` | Named role (`admin`, `teacher`, `viewer`) |
+| `Role` | Named role (`admin`, `staff`, `teacher`, `student`) |
 | `RolePermission` | Many-to-many: Role → Permission |
-| `UserPermission` | Direct grant: User → Permission (with optional expiry) |
+| `UserRole` | Many-to-many: User → Role |
+| `UserPermission` | Direct grant: User → Permission (with optional `expires_at`) |
+
+See [[Role-Based-Access-Control]] for the 54 seeded permissions.
 
 ---
 
@@ -177,10 +190,10 @@ All service-layer queries add `.filter(Model.deleted_at.is_(None))` automaticall
 
 | Profile | Engine | Pool |
 |---|---|---|
-| Development / Lite | `sqlite:///sms.db` | NullPool (no locking) |
-| Docker / QNAP | `postgresql://...` | pool_size=20, max_overflow=10, pool_pre_ping=True |
+| Development / Lite / Docker default | `sqlite:///…` | NullPool, `check_same_thread=False` (no "database is locked" errors) |
+| Docker prod / QNAP | `postgresql://...` | pool_size=20, max_overflow=10, pool_pre_ping=True, pool_recycle=3600 s, connect_timeout=5 s |
 
-The pool_pre_ping flag ensures stale connections are detected before use, preventing silent failures after PostgreSQL restarted.
+`pool_pre_ping` detects stale connections before they are used, for example after PostgreSQL restarts. The 5-second `connect_timeout` makes an unreachable database fail fast with `503 DATABASE_UNAVAILABLE` instead of hanging on the OS TCP timeout (v1.18.41).
 
 ---
 

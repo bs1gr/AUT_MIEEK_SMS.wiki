@@ -8,93 +8,84 @@
 
 | Mechanism | Implementation |
 |---|---|
-| Password hashing | `passlib[bcrypt]` |
-| Token format | JWT (PyJWT 2.13.0) |
-| Algorithm | HS256 (development) · RS256 (production) |
-| Token expiry | Configurable `ACCESS_TOKEN_EXPIRE_MINUTES` |
-| Login rate limiting | slowapi · per-IP · configurable per endpoint class |
-| CSRF protection | SameSite cookie policy |
+| Password hashing | **bcrypt**. Legacy PBKDF2-SHA256 hashes are still verified through `passlib` and re-hashed to bcrypt on login |
+| Token format | JWT (PyJWT 2.13.0), HS256 |
+| Access token | Short-lived (`ACCESS_TOKEN_EXPIRE_MINUTES`, default 30), held **in memory** on the client, not in `localStorage` |
+| Refresh token | HTTP-only cookie, tracked server-side (`RefreshToken` model) so it can be revoked |
+| Login protection | slowapi rate limits + `AUTH_LOGIN_MAX_ATTEMPTS` lockout |
+| CSRF protection | `fastapi-csrf-protect` + SameSite cookies |
+| Secret key | Enforced in production (`SECRET_KEY_STRICT_ENFORCEMENT`). Docker setup and Lite generate keys with a cryptographic RNG |
+
+Authorization modes and roles are described in [[Role-Based-Access-Control]].
 
 ---
 
 ## Input Validation
 
-All API inputs are validated by **Pydantic v2** with strict types before reaching any service layer. Validation failures return structured RFC 7807 problem-detail responses — never Python tracebacks.
+All API inputs are validated by **Pydantic v2** before reaching the service layer. Validation failures return structured error responses with an error code and a `request_id`, never Python tracebacks.
 
 ### Path Traversal Protection
 
-`database_manager.py` and `routers/control/database.py` apply filename containment checks before any file operation:
+File operations (backup download/restore, static SPA files) resolve the requested path and require it to stay inside the allowed directory:
 
 ```python
-# Reject any filename that would escape the allowed directory
-if ".." in filename or filename.startswith("/"):
-    raise HTTPException(400, "Invalid filename")
-resolved = (allowed_dir / filename).resolve()
-if not str(resolved).startswith(str(allowed_dir)):
-    raise HTTPException(400, "Path traversal rejected")
+resolved = os.path.realpath(os.path.join(allowed_dir, filename))
+if not resolved.startswith(os.path.realpath(allowed_dir) + os.sep):
+    raise HTTPException(400, "Invalid path")
 ```
 
-Regression test: `test_control_database_credentials.py` verifies download traversal is rejected.
+Since v1.18.45 this `realpath` + `startswith` form is used for the restore and SPA static paths. It is the form CodeQL recognises as a sanitiser; inline suppression comments did not work. Regression tests: `test_control_database_credentials.py`, `test_database_manager_security.py`.
 
-### ReDoS Protection
+### Backup Restore Cannot Execute Data
 
-CodeQL SAST identifies ReDoS-vulnerable regex patterns. 50 alerts were resolved in v1.18.26, covering `database_manager.py`, `routers/control/maintenance.py`, and `routers/control/database.py`. Current state: **0 open CodeQL alerts**.
+PostgreSQL backups are **data-only, COPY-format** files. They are restored in-app without `psql`, and the file is parsed structurally rather than executed. A value such as `x;DELETE FROM users;y` in a backed-up row is restored as text, never run as SQL (fixed in v1.18.44). Before the fix, a restore could execute backup contents and report success while restoring nothing. `test_database_manager_restore_safety.py` guards this.
 
 ### Stack Trace Exposure
 
-Production error responses never expose Python tracebacks. The global exception handler maps all unhandled exceptions to a generic `500` response with a `request_id` for log correlation.
+Production error responses never expose Python tracebacks. The global exception handler maps unhandled exceptions to a generic `500` with a `request_id` for log correlation. An unreachable database returns `503 DATABASE_UNAVAILABLE`, so it is no longer mistaken for bad credentials.
+
+---
+
+## Endpoint Exposure
+
+Past audits closed these gaps:
+
+| Version | Fix |
+|---|---|
+| v1.18.35 | 13 Control Panel routes (`/control/api/*`, incl. exit/restart and auth-settings write) required no authentication · IDOR fixes |
+| v1.18.37 | Unauthenticated `/search/*` routes; a `fetch()` path that bypassed the auth client |
+| v1.18.42 | `/api/v1/admin/health` exposed student/course counts to anonymous callers · non-cryptographic RNG for Docker secrets · code-signing password removed from the repo · `.env` excluded from production images |
 
 ---
 
 ## Dependency Security
 
-Dependabot scans three manifest files continuously:
+Dependabot scans `src/backend/requirements.txt`, `src/backend/pyproject.toml`, and `src/frontend/package.json`. Security-relevant pins include:
 
-| Manifest | Scope |
-|---|---|
-| `src/backend/requirements.txt` | Python runtime dependencies |
-| `src/backend/pyproject.toml` | Python dev dependencies |
-| `src/frontend/package.json` | Node.js dependencies |
-
-**v1.18.30 resolved 25 Dependabot alerts**, including:
-
-| Package | Severity | Fix |
+| Package | Pinned version | Reason |
 |---|---|---|
-| starlette | High (CVEs) | Upgraded 1.0.1 → 1.3.1 |
-| cryptography | High (OpenSSL) | Upgraded 46.0.7 → 49.0.0 |
-| python-multipart | High + Low | Upgraded 0.0.27 → 0.0.32 |
-| PyJWT | Medium | Pinned to 2.13.0 in all manifests |
-| js-yaml | High | Pinned ≥ 4.2.0 via npm overrides |
+| starlette | 1.3.1 | CVE fixes |
+| PyJWT | 2.13.0 | CVE-2024-33663…33666 |
+| pytest | ≥ 9.0.3 | CVE-2025-71176 |
+| vitest | 4.1.11 | Path-traversal advisory |
 
-**Current state: 0 open Dependabot alerts · 0 open CodeQL alerts.**
+**Current state: 0 open Dependabot alerts · 0 open CodeQL alerts.** CodeQL runs on pull requests and on a schedule, not on direct pushes to `main`. After pushing a fix straight to `main`, dispatch `codeql.yml` manually to confirm the alert closes.
 
 ---
 
 ## Container Security
 
-Trivy scans the Docker image on every push. Results are uploaded to GitHub Security as SARIF. The scan is non-blocking on `main` (pipeline does not fail on informational findings) but blocks on critical CVEs. A `.trivyignore` file documents intentional suppressions with justifications.
-
----
-
-## Access Control
-
-See [[Role-Based-Access-Control]] for full RBAC documentation.
-
-Key security properties:
-- Every write operation is **audit logged** with `old_values` / `new_values` JSON
-- `AUTH_MODE=open` is the only bypass — it is explicitly documented as an emergency mechanism and requires immediate reversal
-- Direct permission grants support expiry timestamps — no permanent accidental over-provisioning
+Trivy scans the Docker images (scheduled and on demand) and the CI pipeline's `security-scan-docker` job. Results are uploaded to GitHub Security as SARIF. Gitleaks scans every CI run for committed secrets. A `.trivyignore` file records deliberate suppressions and the reason for each.
 
 ---
 
 ## Backup Security
 
-`BackupServiceEncrypted`:
-- AES encryption via `cryptography.Fernet` (symmetric, PKCS#7 padding)
-- `.sha256` checksum sidecar for every backup file
-- Gzip validation before storage
-- Retention pruning: `BACKUP_KEEP_COUNT` environment variable
-- Path-containment guard on all backup filenames
+`EncryptionService` / `BackupServiceEncrypted`:
+- **AES-256-GCM** authenticated encryption (`cryptography` AESGCM), with keys derived by PBKDF2-HMAC (100,000 iterations)
+- Path-containment validation on every backup filename
+- Retention pruning (keeps the 10 most recent backups by default)
+- Restore requires the `backups:restore` permission
 
 ---
 
@@ -107,7 +98,15 @@ All responses include:
 | `X-Frame-Options` | `DENY` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
-| `Content-Security-Policy` | Configured per environment |
+| `Permissions-Policy` | camera, microphone, geolocation disabled |
+| `Content-Security-Policy` | `default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, … |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` (when `COOKIE_SECURE` is on) |
+
+---
+
+## Release Integrity
+
+Installers are Authenticode-signed (*CN=AUT MIEEK*), and APKs are signed with the release keystore. GitHub records a SHA-256 digest for every release asset. See [[Release-History]] for how to verify a download.
 
 ---
 

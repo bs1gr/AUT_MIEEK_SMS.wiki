@@ -178,7 +178,7 @@ src/backend/tests/test_grade_calculation_fix.py       Multiplier regression test
 src/backend/tests/test_grade_calculation_integration.py  DB-backed integration
 ```
 
-All 914 backend tests pass on `main` (commit `d7f4ab762`, June 19 2026). Grade-specific runs produce **0 failures**.
+These run in CI on every push; see [[Quality-Assurance]] for current suite sizes. On the frontend, grade entry and offline sync live in the `useGradeEntrySync` hook (extracted from `GradingView` in v1.18.42, with its own tests). Since v1.18.45 the grading view fetches all of a student's courses in **one request** instead of one per course.
 
 ---
 
