@@ -69,7 +69,7 @@ Admin and system endpoints use `optional_require_role("admin")` (or `optional_re
 
 | `AUTH_MODE` | Behaviour |
 |---|---|
-| `strict` | A valid bearer token is required on every protected route. **Default for the Docker stack; recommended for any networked deployment** |
+| `strict` | A valid bearer token is required on every protected route. **Default for the Docker stack and for Native Lite (since v1.18.47); use it for any networked deployment** |
 | `permissive` | Application default, intended for development. Tokens are validated and permissions enforced for authenticated users |
 | `disabled` (or `AUTH_ENABLED=false`) | Test/emergency mode: requests act as a built-in admin, **except** `/admin*` paths, which still return 401 |
 

@@ -108,6 +108,10 @@ In v1.18.46, shutdown cleanup was restricted to the temporary directories of one
 
 Default login: `admin@sms-lite.app` / `AdminPassword123!` (change immediately).
 
+### Network Access and Authentication
+
+Lite listens on all interfaces (`0.0.0.0:8000`), so other PCs and the Android app can use it over the LAN. Since **v1.18.47** it runs with `AUTH_MODE=strict`: every API call needs a login, from any machine. Before that it required no login at all, so **upgrade older Lite installations**. The `/api/v1/lite/*-shutdown` endpoints (called on logout) accept requests only from the Lite PC itself.
+
 ---
 
 ## Installer and Release Pipeline

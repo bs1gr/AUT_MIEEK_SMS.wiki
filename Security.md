@@ -55,6 +55,7 @@ Past audits closed these gaps:
 | v1.18.35 | 13 Control Panel routes (`/control/api/*`, incl. exit/restart and auth-settings write) required no authentication · IDOR fixes |
 | v1.18.37 | Unauthenticated `/search/*` routes; a `fetch()` path that bypassed the auth client |
 | v1.18.42 | `/api/v1/admin/health` exposed student/course counts to anonymous callers · non-cryptographic RNG for Docker secrets · code-signing password removed from the repo · `.env` excluded from production images |
+| v1.18.47 | **Native Lite required no login for its API.** It ran in `permissive` auth mode while listening on all network interfaces, so any machine on the same network could read and modify data. Lite now runs in `strict` mode; its shutdown endpoints accept local callers only; `debug.log` no longer records the database password. **Upgrade every Lite installation.** |
 
 ---
 
