@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.48<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->24 September 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.49<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->25 September 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.49 — 25 September 2026
+
+- **Features** — ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) *(attendance)*
+- **Bug Fixes** — Resolve hanging config load in VS Code extension *(vitest)*
+
 ### v1.18.48 — 24 September 2026
 
 - **Features** — Derive is_active from enrollments; end/reactivate from calendar *(courses)*
@@ -73,13 +78,6 @@
 - **Refactoring** — Extract control-API data layer into useControlPanelData *(control-panel)*
 - **Refactoring** — Split ExportCenter into focused modules, add 42 tests *(exports)*
 - **Refactoring** — Extract grade-entry/offline-sync logic into useGradeEntrySync *(grading)*
-
-### v1.18.41 — 9 September 2026
-
-- **Bug Fixes** — Fix SMS_Lite QNAP credentials wizard writing to the install directory instead of `%LOCALAPPDATA%\SMS_Native_Lite_Simple\local-secrets\`, the only path the frozen exe actually reads *(installer)*
-- **Bug Fixes** — Fail fast (5s `connect_timeout`) instead of hanging on the OS TCP timeout when the PostgreSQL host is unreachable, and return a distinct `503 DATABASE_UNAVAILABLE` response instead of a generic 500 *(backend)*
-- **Bug Fixes** — `SMS_Lite.exe` now probes QNAP PostgreSQL reachability at startup and falls back to local SQLite (instead of leaving every future request to fail against an unreachable host), logging a clear reachability message directly to `debug.log` *(lite)*
-- **Localization** — Add `errors.databaseUnavailable` EN/EL translations, shown distinctly from the generic network-error message when the backend reports a DB connectivity failure *(i18n)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -88,6 +86,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.49 | Sep 2026 | ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) · Resolve hanging config load in VS Code extension |
 | v1.18.48 | Sep 2026 | Derive is_active from enrollments; end/reactivate from calendar · Enforce password_change_required on the server · Strict auth by default, stop publishing secrets, sandbox env-writing tests |
 | v1.18.47 | Sep 2026 | Require authentication on SMS_Lite's API |
 | v1.18.46 | Sep 2026 | SMS_Lite no longer deletes its own installation on shutdown (it worked once, then never again) |
