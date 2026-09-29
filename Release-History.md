@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.49<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->25 September 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.50<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->29 September 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,16 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.50 — 29 September 2026
+
+- **Features** — Self-registration needs admin approval; activation emails the user *(auth)*
+- **Bug Fixes** — E2E runs used the real mail relay; first-login password dialog was English in Greek
+- **Bug Fixes** — Dependabot merges via GitHub App token; dependabot.yml was invalid *(ci)*
+- **Bug Fixes** — Dependabot auto-merge failed *(ci)*
+- **Bug Fixes** — COMMIT_READY translation check broke under Vitest 4; drop bare PR Hygiene job *(ci)*
+- **Bug Fixes** — State snapshot pointed at pre-flatten paths *(scripts)*
+- **Bug Fixes** — CI failures after registration approval (434631cbc) *(tests)*
+
 ### v1.18.49 — 25 September 2026
 
 - **Features** — ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) *(attendance)*
@@ -60,24 +70,6 @@
 - **Bug Fixes** — Record why a batch failed, not just that it did *(testing)*
 - **Bug Fixes** — Repair release-notes generation *(release)*
 - **Bug Fixes** — Rebuild SMS_Lite and the frontend instead of reusing whatever is on disk *(release)*
-
-### v1.18.42 — 15 September 2026
-
-- **Bug Fixes** — Unbreak release builds by dropping the stale Kotlin 1.8.22 pin *(android)*
-- **Bug Fixes** — Repair the last three no-op paths in the version-sync chain *(release)*
-- **Bug Fixes** — Restore Capacitor Preferences storage, dead since it was added *(android)*
-- **Bug Fixes** — Repair version-sync chain broken since the June flatten *(release)*
-- **Bug Fixes** — Stop showing raw English toasts to Greek users in attendance calendar *(i18n)*
-- **Bug Fixes** — Close 5 findings from workspace security review *(security)*
-- **Bug Fixes** — Bump pytest to >=9.0.3, fixes CVE-2025-71176 *(deps)*
-- **Bug Fixes** — Remove 128 pre-existing duplicate-key lint errors, widen lint scope *(i18n)*
-- **Bug Fixes** — Give /admin/import-export a real click-path, fix ~35 missing i18n keys *(admin)*
-- **Bug Fixes** — Wire up dead Email Configuration panel, fix 2 latent bugs *(export-admin)*
-- **Bug Fixes** — Stop CHANGELOG.md duplicate version headers; fix DOCKER.ps1 -Update path *(release)*
-- **Refactoring** — Extract course schedule logic from CoursesView, add 30 tests *(courses)*
-- **Refactoring** — Extract control-API data layer into useControlPanelData *(control-panel)*
-- **Refactoring** — Split ExportCenter into focused modules, add 42 tests *(exports)*
-- **Refactoring** — Extract grade-entry/offline-sync logic into useGradeEntrySync *(grading)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -86,6 +78,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.50 | Sep 2026 | Self-registration needs admin approval; activation emails the user · E2E runs used the real mail relay; first-login password dialog was English in Greek · Dependabot merges via GitHub App token; dependabot.yml was invalid |
 | v1.18.49 | Sep 2026 | ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) · Resolve hanging config load in VS Code extension |
 | v1.18.48 | Sep 2026 | Derive is_active from enrollments; end/reactivate from calendar · Enforce password_change_required on the server · Strict auth by default, stop publishing secrets, sandbox env-writing tests |
 | v1.18.47 | Sep 2026 | Require authentication on SMS_Lite's API |
