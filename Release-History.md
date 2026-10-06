@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.50<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->29 September 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.51<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->6 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,29 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.51 — 6 October 2026
+
+- **Features** — Predictions panel on the Student Profile, end to end *(students)*
+- **Features** — Filter and sort by class division and academic year *(students)*
+- **Bug Fixes** — Rounded corners and the body text styles finally apply; drop dead GradeDisplay *(ui)*
+- **Bug Fixes** — Academic Year dropdown asked for "a student and course" *(students)*
+- **Bug Fixes** — Capacitor 7.6.9 and patched seroval (two critical advisories) *(security)*
+- **Bug Fixes** — Never merge a host's own SQLite into a PostgreSQL in use *(docker)*
+- **Bug Fixes** — Predictive analytics never returns exception text *(security)*
+- **Bug Fixes** — Native DeepClean Safety looked for NATIVE.ps1 at the repo root *(ci)*
+- **Bug Fixes** — Show which database a server uses; migration tool no longer truncates by default *(db)*
+- **Bug Fixes** — Lite never runs on a local DB when set up for QNAP; QNAP outage queues changes *(db)*
+- **Bug Fixes** — Greek UI showed English/raw keys; delete code that never rendered *(i18n)*
+- **Bug Fixes** — Meta.version comes from the VERSION file *(api)*
+- **Bug Fixes** — SMTP override never persists a plaintext password *(security)*
+- **Bug Fixes** — Encrypt persisted SMTP password *(security)*
+- **Bug Fixes** — Upgrade virtualenv to patched release *(security)*
+- **Bug Fixes** — Patch root brace-expansion dependency *(security)*
+- **Bug Fixes** — Sync npm lock and patch virtualenv *(security)*
+- **Bug Fixes** — Update PyJWT and brace-expansion *(security)*
+- **Bug Fixes** — Filter courses and allow selective scoring *(attendance)*
+- **Refactoring** — Keep only the email-settings hooks and types *(export-admin)*
+
 ### v1.18.50 — 29 September 2026
 
 - **Features** — Self-registration needs admin approval; activation emails the user *(auth)*
@@ -57,19 +80,6 @@
 - **Bug Fixes** — Real PostgreSQL restore, and E2E tests that can fail *(backup, e2e)*
 - **Bug Fixes** — Stop PostgreSQL restore executing backup data as SQL *(backup)*
 - **Bug Fixes** — Reliable local E2E specs; remove dead deploy launchers *(e2e, deploy)*
-
-### v1.18.43 — 16 September 2026
-
-- **Features** — Add a Credits panel to the System tab *(system)*
-- **Bug Fixes** — Stop a blocked commit from becoming a published tag *(release)*
-- **Bug Fixes** — Splat installer-builder arguments as a hashtable *(release)*
-- **Bug Fixes** — Bump every version reference the verifier checks *(release)*
-- **Bug Fixes** — Four bugs found by a full pre-release smoke test *(lite, android)*
-- **Bug Fixes** — Make the commit gate actually gate *(gates)*
-- **Bug Fixes** — Write the batch log where the docs say to read it *(testing)*
-- **Bug Fixes** — Record why a batch failed, not just that it did *(testing)*
-- **Bug Fixes** — Repair release-notes generation *(release)*
-- **Bug Fixes** — Rebuild SMS_Lite and the frontend instead of reusing whatever is on disk *(release)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -78,6 +88,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.51 | Oct 2026 | Predictions panel on the Student Profile, end to end · Filter and sort by class division and academic year · Rounded corners and the body text styles finally apply; drop dead GradeDisplay |
 | v1.18.50 | Sep 2026 | Self-registration needs admin approval; activation emails the user · E2E runs used the real mail relay; first-login password dialog was English in Greek · Dependabot merges via GitHub App token; dependabot.yml was invalid |
 | v1.18.49 | Sep 2026 | ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) · Resolve hanging config load in VS Code extension |
 | v1.18.48 | Sep 2026 | Derive is_active from enrollments; end/reactivate from calendar · Enforce password_change_required on the server · Strict auth by default, stop publishing secrets, sandbox env-writing tests |
