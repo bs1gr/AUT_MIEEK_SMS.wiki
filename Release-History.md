@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.51<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->6 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.52<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->7 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,12 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.52 — 7 October 2026
+
+- **Bug Fixes** — Readable white panels and form fields in the dark theme *(ui)*
+- **Bug Fixes** — Keep the selected course while enrolments are re-checked; make E2E checks real *(attendance)*
+- **Bug Fixes** — Bump only the lockfile's root version; restore the CI-proven lockfile *(release)*
+
 ### v1.18.51 — 6 October 2026
 
 - **Features** — Predictions panel on the Student Profile, end to end *(students)*
@@ -73,13 +79,6 @@
 - **Bug Fixes** — Confine restore and SPA static paths with realpath+startswith *(security)*
 - **Bug Fixes** — Place CodeQL path-injection suppressions on the sink line *(security)*
 - **Performance** — Fetch a student's courses with one request, not one per course *(grading)*
-
-### v1.18.44 — 17 September 2026
-
-- **Bug Fixes** — Isolate e2e runs and clear typing gate
-- **Bug Fixes** — Real PostgreSQL restore, and E2E tests that can fail *(backup, e2e)*
-- **Bug Fixes** — Stop PostgreSQL restore executing backup data as SQL *(backup)*
-- **Bug Fixes** — Reliable local E2E specs; remove dead deploy launchers *(e2e, deploy)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -88,6 +87,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.52 | Oct 2026 | Readable white panels and form fields in the dark theme · Keep the selected course while enrolments are re-checked; make E2E checks real · Bump only the lockfile's root version; restore the CI-proven lockfile |
 | v1.18.51 | Oct 2026 | Predictions panel on the Student Profile, end to end · Filter and sort by class division and academic year · Rounded corners and the body text styles finally apply; drop dead GradeDisplay |
 | v1.18.50 | Sep 2026 | Self-registration needs admin approval; activation emails the user · E2E runs used the real mail relay; first-login password dialog was English in Greek · Dependabot merges via GitHub App token; dependabot.yml was invalid |
 | v1.18.49 | Sep 2026 | ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) · Resolve hanging config load in VS Code extension |
