@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.53<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->7 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.54<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->8 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,14 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.54 — 8 October 2026
+
+- **Features** — Attention panels; active-only year counts; sub-weights in the real Courses tab *(dashboard)*
+- **Features** — ΜΙΕΕΚ absences fail over 30%, Class Participation lost over 10% *(attendance)*
+- **Features** — Rebuild the Analytics page on course final grades *(analytics)*
+- **Bug Fixes** — Top Performers from real final grades, not a browser-side re-grade *(dashboard)*
+- **Bug Fixes** — Visible Cancel button in dark modals; dark-theme contrast sweep; export tips *(ui)*
+
 ### v1.18.53 — 7 October 2026
 
 - **Bug Fixes** — Define the shadcn colour tokens that were never set *(ui)*
@@ -73,10 +81,6 @@
 ### v1.18.47 — 24 September 2026
 
 - **Bug Fixes** — Require authentication on SMS_Lite's API *(lite, security)*
-
-### v1.18.46 — 22 September 2026
-
-- **Bug Fixes** — Stop SMS_Lite deleting its own install on shutdown *(lite)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -85,6 +89,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.54 | Oct 2026 | Attention panels; active-only year counts; sub-weights in the real Courses tab · ΜΙΕΕΚ absences fail over 30%, Class Participation lost over 10% · Rebuild the Analytics page on course final grades |
 | v1.18.53 | Oct 2026 | Define the shadcn colour tokens that were never set · Readable titles, subtitles and student cards in the dark theme |
 | v1.18.52 | Oct 2026 | Readable white panels and form fields in the dark theme · Keep the selected course while enrolments are re-checked; make E2E checks real · Bump only the lockfile's root version; restore the CI-proven lockfile |
 | v1.18.51 | Oct 2026 | Predictions panel on the Student Profile, end to end · Filter and sort by class division and academic year · Rounded corners and the body text styles finally apply; drop dead GradeDisplay |
