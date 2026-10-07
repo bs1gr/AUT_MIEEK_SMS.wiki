@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.52<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->7 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.53<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->7 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.53 — 7 October 2026
+
+- **Bug Fixes** — Define the shadcn colour tokens that were never set *(ui)*
+- **Bug Fixes** — Readable titles, subtitles and student cards in the dark theme *(ui)*
+
 ### v1.18.52 — 7 October 2026
 
 - **Bug Fixes** — Readable white panels and form fields in the dark theme *(ui)*
@@ -72,13 +77,6 @@
 ### v1.18.46 — 22 September 2026
 
 - **Bug Fixes** — Stop SMS_Lite deleting its own install on shutdown *(lite)*
-
-### v1.18.45 — 21 September 2026
-
-- **Bug Fixes** — Bundle the semester archive router in SMS_Lite and stop masking import errors *(lite)*
-- **Bug Fixes** — Confine restore and SPA static paths with realpath+startswith *(security)*
-- **Bug Fixes** — Place CodeQL path-injection suppressions on the sink line *(security)*
-- **Performance** — Fetch a student's courses with one request, not one per course *(grading)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -87,6 +85,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.53 | Oct 2026 | Define the shadcn colour tokens that were never set · Readable titles, subtitles and student cards in the dark theme |
 | v1.18.52 | Oct 2026 | Readable white panels and form fields in the dark theme · Keep the selected course while enrolments are re-checked; make E2E checks real · Bump only the lockfile's root version; restore the CI-proven lockfile |
 | v1.18.51 | Oct 2026 | Predictions panel on the Student Profile, end to end · Filter and sort by class division and academic year · Rounded corners and the body text styles finally apply; drop dead GradeDisplay |
 | v1.18.50 | Sep 2026 | Self-registration needs admin approval; activation emails the user · E2E runs used the real mail relay; first-login password dialog was English in Greek · Dependabot merges via GitHub App token; dependabot.yml was invalid |
