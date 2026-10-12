@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.55<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->12 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.56<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.56 — 13 October 2026
+
+- **Bug Fixes** — Tell registration requests from deactivated accounts; one password rule *(users)*
+- **Refactoring** — Stop mapping the four unused extended-absence columns *(models)*
+
 ### v1.18.55 — 12 October 2026
 
 - **Features** — Ask for the current QNAP password; installer reachability check; no registration on local SQLite *(lite)*
@@ -76,14 +81,6 @@
 
 - **Features** — ΜΙΕΕΚ absence limit (10%, 15% with Directorate approval) *(attendance)*
 - **Bug Fixes** — Resolve hanging config load in VS Code extension *(vitest)*
-
-### v1.18.48 — 24 September 2026
-
-- **Features** — Derive is_active from enrollments; end/reactivate from calendar *(courses)*
-- **Bug Fixes** — Enforce password_change_required on the server *(security)*
-- **Bug Fixes** — Strict auth by default, stop publishing secrets, sandbox env-writing tests *(security)*
-- **Bug Fixes** — Honour allow_updates / skip_duplicates in import jobs *(imports)*
-- **Bug Fixes** — Run /imports/execute jobs instead of leaving them pending *(imports)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -92,6 +89,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.56 | Oct 2026 | Tell registration requests from deactivated accounts; one password rule · Stop mapping the four unused extended-absence columns |
 | v1.18.55 | Oct 2026 | Ask for the current QNAP password; installer reachability check; no registration on local SQLite · No public default admin on a shared database; SQLite choice removes old QNAP settings · Delete the installer's admin file even when bootstrap's console print fails; no "Credentials loaded" box at installer start (both found by the release smoke test) |
 | v1.18.54 | Oct 2026 | Attention panels; active-only year counts; sub-weights in the real Courses tab · ΜΙΕΕΚ absences fail over 30%, Class Participation lost over 10% · Rebuild the Analytics page on course final grades |
 | v1.18.53 | Oct 2026 | Define the shadcn colour tokens that were never set · Readable titles, subtitles and student cards in the dark theme |
