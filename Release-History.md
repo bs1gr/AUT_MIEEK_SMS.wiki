@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.57<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.58<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->14 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,12 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.58 — 14 October 2026
+
+- **Features** — Announce every new release to all users; fix dev live notifications and E2E seed
+- **Bug Fixes** — Grade breakdown no longer labels every grade a fail *(grading)*
+- **Bug Fixes** — Participation observations deduct a share of the day *(grading)*
+
 ### v1.18.57 — 13 October 2026
 
 - **Features** — Each edition updates itself in place (Lite, Docker, dev checkout, Android) *(update)*
@@ -73,16 +79,6 @@
 - **Bug Fixes** — Update PyJWT and brace-expansion *(security)*
 - **Bug Fixes** — Filter courses and allow selective scoring *(attendance)*
 - **Refactoring** — Keep only the email-settings hooks and types *(export-admin)*
-
-### v1.18.50 — 29 September 2026
-
-- **Features** — Self-registration needs admin approval; activation emails the user *(auth)*
-- **Bug Fixes** — E2E runs used the real mail relay; first-login password dialog was English in Greek
-- **Bug Fixes** — Dependabot merges via GitHub App token; dependabot.yml was invalid *(ci)*
-- **Bug Fixes** — Dependabot auto-merge failed *(ci)*
-- **Bug Fixes** — COMMIT_READY translation check broke under Vitest 4; drop bare PR Hygiene job *(ci)*
-- **Bug Fixes** — State snapshot pointed at pre-flatten paths *(scripts)*
-- **Bug Fixes** — CI failures after registration approval (434631cbc) *(tests)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -91,6 +87,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.58 | Oct 2026 | Announce every new release to all users; fix dev live notifications and E2E seed · Grade breakdown no longer labels every grade a fail · Participation observations deduct a share of the day |
 | v1.18.57 | Oct 2026 | Each edition updates itself in place (Lite, Docker, dev checkout, Android) · Drop the four unused extended-absence columns; Lite's route check survives FastAPI 0.143 · Read the heartbeat's response so pages go network-idle |
 | v1.18.56 | Oct 2026 | Tell registration requests from deactivated accounts; one password rule · Stop mapping the four unused extended-absence columns |
 | v1.18.55 | Oct 2026 | Ask for the current QNAP password; installer reachability check; no registration on local SQLite · No public default admin on a shared database; SQLite choice removes old QNAP settings · Delete the installer's admin file even when bootstrap's console print fails; no "Credentials loaded" box at installer start (both found by the release smoke test) |
