@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.58<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->14 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.59<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->21 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,12 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.59 — 21 October 2026
+
+- **Bug Fixes** — Bundle the DejaVu fonts so PDFs keep their Greek text *(lite)*
+- **Bug Fixes** — Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd *(lite)*
+- **Bug Fixes** — Resolve CodeQL alerts in lite entrypoint and credentials save *(security)*
+
 ### v1.18.58 — 14 October 2026
 
 - **Features** — Announce every new release to all users; fix dev live notifications and E2E seed
@@ -56,29 +62,6 @@
 - **Bug Fixes** — Readable white panels and form fields in the dark theme *(ui)*
 - **Bug Fixes** — Keep the selected course while enrolments are re-checked; make E2E checks real *(attendance)*
 - **Bug Fixes** — Bump only the lockfile's root version; restore the CI-proven lockfile *(release)*
-
-### v1.18.51 — 6 October 2026
-
-- **Features** — Predictions panel on the Student Profile, end to end *(students)*
-- **Features** — Filter and sort by class division and academic year *(students)*
-- **Bug Fixes** — Rounded corners and the body text styles finally apply; drop dead GradeDisplay *(ui)*
-- **Bug Fixes** — Academic Year dropdown asked for "a student and course" *(students)*
-- **Bug Fixes** — Capacitor 7.6.9 and patched seroval (two critical advisories) *(security)*
-- **Bug Fixes** — Never merge a host's own SQLite into a PostgreSQL in use *(docker)*
-- **Bug Fixes** — Predictive analytics never returns exception text *(security)*
-- **Bug Fixes** — Native DeepClean Safety looked for NATIVE.ps1 at the repo root *(ci)*
-- **Bug Fixes** — Show which database a server uses; migration tool no longer truncates by default *(db)*
-- **Bug Fixes** — Lite never runs on a local DB when set up for QNAP; QNAP outage queues changes *(db)*
-- **Bug Fixes** — Greek UI showed English/raw keys; delete code that never rendered *(i18n)*
-- **Bug Fixes** — Meta.version comes from the VERSION file *(api)*
-- **Bug Fixes** — SMTP override never persists a plaintext password *(security)*
-- **Bug Fixes** — Encrypt persisted SMTP password *(security)*
-- **Bug Fixes** — Upgrade virtualenv to patched release *(security)*
-- **Bug Fixes** — Patch root brace-expansion dependency *(security)*
-- **Bug Fixes** — Sync npm lock and patch virtualenv *(security)*
-- **Bug Fixes** — Update PyJWT and brace-expansion *(security)*
-- **Bug Fixes** — Filter courses and allow selective scoring *(attendance)*
-- **Refactoring** — Keep only the email-settings hooks and types *(export-admin)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -87,6 +70,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.59 | Oct 2026 | Bundle the DejaVu fonts so PDFs keep their Greek text · Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd · Resolve CodeQL alerts in lite entrypoint and credentials save |
 | v1.18.58 | Oct 2026 | Announce every new release to all users; fix dev live notifications and E2E seed · Grade breakdown no longer labels every grade a fail · Participation observations deduct a share of the day |
 | v1.18.57 | Oct 2026 | Each edition updates itself in place (Lite, Docker, dev checkout, Android) · Drop the four unused extended-absence columns; Lite's route check survives FastAPI 0.143 · Read the heartbeat's response so pages go network-idle |
 | v1.18.56 | Oct 2026 | Tell registration requests from deactivated accounts; one password rule · Stop mapping the four unused extended-absence columns |
