@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.59<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->21 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.60<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->27 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,18 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.60 — 27 October 2026
+
+- **Security** — Filelock 3.32.7 -> 4.2.4 (ReadWriteLock/SoftFileLock advisories; also unblocked the pip-audit job) *(deps)*
+- **Security** — OpenTelemetry family 1.45.1/0.66b1 in the root pyproject.toml, matching requirements.txt *(deps)*
+- **Security** — Vitest and @vitest/* 4.1.11 -> 4.1.12 (mocker code injection, Windows path traversal) *(deps)*
+- **Security** — Npm override xcode -> uuid ^11.1.1 (GHSA-w5hq-g745-h8pq via @capacitor/cli) *(deps)*
+- **Security** — Protobuf 6.33.6 -> 7.36.2 (CVE-2026-0994) *(deps)*
+- **Bug Fixes** — Language switcher wrong on regional locales (en-US); locale reduced to the two shipped codes *(i18n)*
+- **Bug Fixes** — Switcher and navigation accessibility labels translated in EN and EL (keys previously missing) *(i18n)*
+- **Bug Fixes** — Dockerfile.fullstack / Dockerfile.frontend copy the lockfile and run `npm ci`; main's Docker build had failed since 2026-10-25 *(docker)*
+- **Bug Fixes** — ExampleInstrumentedTest checks cy.mieek.sms instead of the Capacitor template package *(android)*
+
 ### v1.18.59 — 21 October 2026
 
 - **Bug Fixes** — Bundle the DejaVu fonts so PDFs keep their Greek text *(lite)*
@@ -56,12 +68,6 @@
 
 - **Bug Fixes** — Define the shadcn colour tokens that were never set *(ui)*
 - **Bug Fixes** — Readable titles, subtitles and student cards in the dark theme *(ui)*
-
-### v1.18.52 — 7 October 2026
-
-- **Bug Fixes** — Readable white panels and form fields in the dark theme *(ui)*
-- **Bug Fixes** — Keep the selected course while enrolments are re-checked; make E2E checks real *(attendance)*
-- **Bug Fixes** — Bump only the lockfile's root version; restore the CI-proven lockfile *(release)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -70,6 +76,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.60 | Oct 2026 | Filelock 3.32.7 -> 4.2.4 (ReadWriteLock/SoftFileLock advisories; also unblocked the pip-audit job) · OpenTelemetry family 1.45.1/0.66b1 in the root pyproject.toml, matching requirements.txt · Vitest and @vitest/* 4.1.11 -> 4.1.12 (mocker code injection, Windows path traversal) |
 | v1.18.59 | Oct 2026 | Bundle the DejaVu fonts so PDFs keep their Greek text · Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd · Resolve CodeQL alerts in lite entrypoint and credentials save |
 | v1.18.58 | Oct 2026 | Announce every new release to all users; fix dev live notifications and E2E seed · Grade breakdown no longer labels every grade a fail · Participation observations deduct a share of the day |
 | v1.18.57 | Oct 2026 | Each edition updates itself in place (Lite, Docker, dev checkout, Android) · Drop the four unused extended-absence columns; Lite's route check survives FastAPI 0.143 · Read the heartbeat's response so pages go network-idle |
