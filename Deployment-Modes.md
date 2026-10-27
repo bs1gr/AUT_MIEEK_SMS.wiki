@@ -70,7 +70,7 @@ The database is chosen with `DATABASE_ENGINE`. The default is `sqlite`, stored o
 Health probe:
 ```json
 GET http://localhost:8080/health → 200 OK
-{"status": "healthy", "database": "connected", "version": "<!-- wiki-sync:version-bare -->1.18.60<!-- /wiki-sync:version-bare -->"}
+{"status": "healthy", "database": "connected", "version": "<!-- wiki-sync:version-bare -->1.18.61<!-- /wiki-sync:version-bare -->"}
 ```
 
 ---
@@ -157,8 +157,8 @@ The Android client wraps the existing React SPA with **Capacitor 7**:
 - The login form reads values through DOM refs and `onInput`, because Android WebView autofill bypasses React `onChange`
 
 ```
-SMS_Android_<!-- wiki-sync:version-bare -->1.18.60<!-- /wiki-sync:version-bare -->.apk — <!-- wiki-sync:apk-size -->3.9 MB<!-- /wiki-sync:apk-size -->, signed
-versionCode <!-- wiki-sync:android-version-code -->118060<!-- /wiki-sync:android-version-code -->, versionName <!-- wiki-sync:version-bare -->1.18.60<!-- /wiki-sync:version-bare -->
+SMS_Android_<!-- wiki-sync:version-bare -->1.18.61<!-- /wiki-sync:version-bare -->.apk — <!-- wiki-sync:apk-size -->3.9 MB<!-- /wiki-sync:apk-size -->, signed
+versionCode <!-- wiki-sync:android-version-code -->118061<!-- /wiki-sync:android-version-code -->, versionName <!-- wiki-sync:version-bare -->1.18.61<!-- /wiki-sync:version-bare -->
 ```
 
 The release workflow stamps the version into `android/app/build.gradle` and checks it (`versionCode = major×100000 + minor×1000 + patch`). The APK talks to the same FastAPI backend as every other client, with no mobile-specific endpoints, so it has full feature parity.

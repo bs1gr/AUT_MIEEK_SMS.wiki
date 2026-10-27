@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.60<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->27 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.61<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->27 October 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.61 — 27 October 2026
+
+- **Bug Fixes** — Exports never downloaded in the APK; blob URL + `<a download>` is dropped by Android's WebView. All 12 export sites now go through `utils/downloadFile.ts`: on native, write to the app cache (@capacitor/filesystem) and open the share sheet (@capacitor/share). Web unchanged. Broken since the APK existed. *(android)*
+
 ### v1.18.60 — 27 October 2026
 
 - **Security** — Filelock 3.32.7 -> 4.2.4 (ReadWriteLock/SoftFileLock advisories; also unblocked the pip-audit job) *(deps)*
@@ -63,11 +67,6 @@
 - **Features** — Rebuild the Analytics page on course final grades *(analytics)*
 - **Bug Fixes** — Top Performers from real final grades, not a browser-side re-grade *(dashboard)*
 - **Bug Fixes** — Visible Cancel button in dark modals; dark-theme contrast sweep; export tips *(ui)*
-
-### v1.18.53 — 7 October 2026
-
-- **Bug Fixes** — Define the shadcn colour tokens that were never set *(ui)*
-- **Bug Fixes** — Readable titles, subtitles and student cards in the dark theme *(ui)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -76,6 +75,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.61 | Oct 2026 | Exports never downloaded in the APK; blob URL + `<a download>` is dropped by Android's WebView. All 12 export sites now go through `utils/downloadFile.ts`: on native, write to the app cache (@capacitor/filesystem) and open the share sheet (@capacitor/share). Web unchanged. Broken since the APK existed. |
 | v1.18.60 | Oct 2026 | Filelock 3.32.7 -> 4.2.4 (ReadWriteLock/SoftFileLock advisories; also unblocked the pip-audit job) · OpenTelemetry family 1.45.1/0.66b1 in the root pyproject.toml, matching requirements.txt · Vitest and @vitest/* 4.1.11 -> 4.1.12 (mocker code injection, Windows path traversal) |
 | v1.18.59 | Oct 2026 | Bundle the DejaVu fonts so PDFs keep their Greek text · Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd · Resolve CodeQL alerts in lite entrypoint and credentials save |
 | v1.18.58 | Oct 2026 | Announce every new release to all users; fix dev live notifications and E2E seed · Grade breakdown no longer labels every grade a fail · Participation observations deduct a share of the day |
