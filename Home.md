@@ -64,7 +64,7 @@ Release facts below are updated automatically after every release by the `wiki-s
 |---|---|
 | Current release | <!-- wiki-sync:version -->v1.18.60<!-- /wiki-sync:version --> |
 | Windows installer size | <!-- wiki-sync:installer-size -->78 MB<!-- /wiki-sync:installer-size --> (Authenticode-signed) |
-| Android APK size | <!-- wiki-sync:apk-size -->4.0 MB<!-- /wiki-sync:apk-size --> (signed) |
+| Android APK size | <!-- wiki-sync:apk-size -->3.9 MB<!-- /wiki-sync:apk-size --> (signed) |
 | Backend tests | ~1,120 (1,089 passed + 30 Postgres-only skipped in the last CI run) |
 | Frontend tests | ~1,940 (124 test files) |
 | E2E tests | 88 (16 Playwright specs) |
