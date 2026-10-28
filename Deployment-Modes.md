@@ -157,7 +157,7 @@ The Android client wraps the existing React SPA with **Capacitor 7**:
 - The login form reads values through DOM refs and `onInput`, because Android WebView autofill bypasses React `onChange`
 
 ```
-SMS_Android_<!-- wiki-sync:version-bare -->1.18.62<!-- /wiki-sync:version-bare -->.apk — <!-- wiki-sync:apk-size -->3.9 MB<!-- /wiki-sync:apk-size -->, signed
+SMS_Android_<!-- wiki-sync:version-bare -->1.18.62<!-- /wiki-sync:version-bare -->.apk — <!-- wiki-sync:apk-size -->4.0 MB<!-- /wiki-sync:apk-size -->, signed
 versionCode <!-- wiki-sync:android-version-code -->118062<!-- /wiki-sync:android-version-code -->, versionName <!-- wiki-sync:version-bare -->1.18.62<!-- /wiki-sync:version-bare -->
 ```
 
