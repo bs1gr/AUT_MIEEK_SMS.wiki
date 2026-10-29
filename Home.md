@@ -10,7 +10,7 @@
 
 ## What Is SMS?
 
-SMS is a **bilingual (English/Greek) academic administration platform** built for post-secondary technical education. It manages the full student lifecycle: enrolment, grading, attendance, analytics, and reporting — from a teacher's Windows laptop (Lite edition), through a Docker server, to an Android phone, optionally sharing one PostgreSQL database hosted on a campus QNAP NAS.
+SMS is a **bilingual (English/Greek) academic administration platform** built for Higher Vocational Education and Training. It manages the full student lifecycle: enrolment, grading, attendance, analytics, and reporting — from a teacher's Windows laptop (Lite edition), through a Docker server, to an Android phone, optionally sharing one PostgreSQL database hosted on a campus QNAP NAS.
 
 ```
 ~3,150 automated tests  ·  ~1,120 backend  ·  ~1,940 frontend  ·  88 E2E
