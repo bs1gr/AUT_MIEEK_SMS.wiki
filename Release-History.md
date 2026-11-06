@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.64<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->28 October 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.65<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->6 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.65 — 6 November 2026
+
+- **Bug Fixes** — NATIVE_TOGGLE reads PID files from project root *(dev)*
+- **Bug Fixes** — Bump minimatch to 11, glob to 14, rimraf to 6.1.4 *(security)*
+
 ### v1.18.64 — 28 October 2026
 
 - **Bug Fixes** — Docker edition's first build failed since v1.18.60 (#343) *(docker)*
@@ -58,13 +63,6 @@
 - **Features** — Announce every new release to all users; fix dev live notifications and E2E seed
 - **Bug Fixes** — Grade breakdown no longer labels every grade a fail *(grading)*
 - **Bug Fixes** — Participation observations deduct a share of the day *(grading)*
-
-### v1.18.57 — 13 October 2026
-
-- **Features** — Each edition updates itself in place (Lite, Docker, dev checkout, Android) *(update)*
-- **Features** — Drop the four unused extended-absence columns; Lite's route check survives FastAPI 0.143 *(db)*
-- **Bug Fixes** — Read the heartbeat's response so pages go network-idle *(lite)*
-- **Bug Fixes** — Stop only after Logout or once no SMS page is open *(lite)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -73,6 +71,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.65 | Nov 2026 | NATIVE_TOGGLE reads PID files from project root · Bump minimatch to 11, glob to 14, rimraf to 6.1.4 |
 | v1.18.64 | Oct 2026 | Docker edition's first build failed since v1.18.60 (#343) |
 | v1.18.63 | Oct 2026 | EdgeToEdge.enable after super.onCreate · Trust the signing cert in LocalMachine\Root, time-box the import (#331) · Trust the signing certificate on the CI runner (#330) |
 | v1.18.62 | Oct 2026 | Run the frozen Lite as part of the installer smoke test (#328) · System-bar strips follow the app chrome; EdgeToEdge.enable in MainActivity (#326) · Sign the Lite payload and the uninstaller, harden the release signature gate (#325) |
