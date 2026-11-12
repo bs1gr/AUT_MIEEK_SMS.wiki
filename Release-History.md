@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.65<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->6 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.66<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->12 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.66 — 12 November 2026
+
+- Maintenance release (documentation and tooling only)
+
 ### v1.18.65 — 6 November 2026
 
 - **Bug Fixes** — NATIVE_TOGGLE reads PID files from project root *(dev)*
@@ -57,12 +61,6 @@
 - **Bug Fixes** — Bundle the DejaVu fonts so PDFs keep their Greek text *(lite)*
 - **Bug Fixes** — Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd *(lite)*
 - **Bug Fixes** — Resolve CodeQL alerts in lite entrypoint and credentials save *(security)*
-
-### v1.18.58 — 14 October 2026
-
-- **Features** — Announce every new release to all users; fix dev live notifications and E2E seed
-- **Bug Fixes** — Grade breakdown no longer labels every grade a fail *(grading)*
-- **Bug Fixes** — Participation observations deduct a share of the day *(grading)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -71,6 +69,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.66 | Nov 2026 | Maintenance release |
 | v1.18.65 | Nov 2026 | NATIVE_TOGGLE reads PID files from project root · Bump minimatch to 11, glob to 14, rimraf to 6.1.4 |
 | v1.18.64 | Oct 2026 | Docker edition's first build failed since v1.18.60 (#343) |
 | v1.18.63 | Oct 2026 | EdgeToEdge.enable after super.onCreate · Trust the signing cert in LocalMachine\Root, time-box the import (#331) · Trust the signing certificate on the CI runner (#330) |
