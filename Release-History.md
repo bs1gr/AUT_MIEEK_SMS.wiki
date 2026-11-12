@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.66<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->12 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.67<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.67 — 13 November 2026
+
+- **Features** — Lesson log *(attendance)*
+- **Bug Fixes** — Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) *(rbac, lite)*
+
 ### v1.18.66 — 12 November 2026
 
 - Maintenance release (documentation and tooling only)
@@ -55,12 +60,6 @@
 - **Bug Fixes** — Switcher and navigation accessibility labels translated in EN and EL (keys previously missing) *(i18n)*
 - **Bug Fixes** — Dockerfile.fullstack / Dockerfile.frontend copy the lockfile and run `npm ci`; main's Docker build had failed since 2026-10-25 *(docker)*
 - **Bug Fixes** — ExampleInstrumentedTest checks cy.mieek.sms instead of the Capacitor template package *(android)*
-
-### v1.18.59 — 21 October 2026
-
-- **Bug Fixes** — Bundle the DejaVu fonts so PDFs keep their Greek text *(lite)*
-- **Bug Fixes** — Bundle SQLAlchemy's pure-Python modules, not its Cython .pyd *(lite)*
-- **Bug Fixes** — Resolve CodeQL alerts in lite entrypoint and credentials save *(security)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -69,6 +68,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.67 | Nov 2026 | Lesson log · Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) |
 | v1.18.66 | Nov 2026 | Maintenance release |
 | v1.18.65 | Nov 2026 | NATIVE_TOGGLE reads PID files from project root · Bump minimatch to 11, glob to 14, rimraf to 6.1.4 |
 | v1.18.64 | Oct 2026 | Docker edition's first build failed since v1.18.60 (#343) |
