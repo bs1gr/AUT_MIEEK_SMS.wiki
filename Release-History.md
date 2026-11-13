@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.67<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.68<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,16 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.68 — 13 November 2026
+
+- **Features** — Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) *(privacy)*
+- **Features** — Health data admin-only, staff notes on the server, privacy notice page (todo 50) (#377) *(privacy)*
+- **Features** — PDF/Excel export, last editor, and the log in the semester export/import (todos 45-47) (#376) *(lesson-log)*
+- **Features** — Arm64 image build, Linux deploy files and runbook for the Oracle VM (todos 44, 48) (#373) *(cloud)*
+- **Bug Fixes** — Health information is not recorded unless HEALTH_DATA_ENABLED is set (todo 50) (#379) *(privacy)*
+- **Bug Fixes** — A tab left open across an update reloads itself instead of showing "Unknown error" (#375) *(frontend)*
+- **Performance** — Cloud host speed
+
 ### v1.18.67 — 13 November 2026
 
 - **Features** — Lesson log *(attendance)*
@@ -48,18 +58,6 @@
 ### v1.18.61 — 27 October 2026
 
 - **Bug Fixes** — Exports never downloaded in the APK; blob URL + `<a download>` is dropped by Android's WebView. All 12 export sites now go through `utils/downloadFile.ts`: on native, write to the app cache (@capacitor/filesystem) and open the share sheet (@capacitor/share). Web unchanged. Broken since the APK existed. *(android)*
-
-### v1.18.60 — 27 October 2026
-
-- **Security** — Filelock 3.32.7 -> 4.2.4 (ReadWriteLock/SoftFileLock advisories; also unblocked the pip-audit job) *(deps)*
-- **Security** — OpenTelemetry family 1.45.1/0.66b1 in the root pyproject.toml, matching requirements.txt *(deps)*
-- **Security** — Vitest and @vitest/* 4.1.11 -> 4.1.12 (mocker code injection, Windows path traversal) *(deps)*
-- **Security** — Npm override xcode -> uuid ^11.1.1 (GHSA-w5hq-g745-h8pq via @capacitor/cli) *(deps)*
-- **Security** — Protobuf 6.33.6 -> 7.36.2 (CVE-2026-0994) *(deps)*
-- **Bug Fixes** — Language switcher wrong on regional locales (en-US); locale reduced to the two shipped codes *(i18n)*
-- **Bug Fixes** — Switcher and navigation accessibility labels translated in EN and EL (keys previously missing) *(i18n)*
-- **Bug Fixes** — Dockerfile.fullstack / Dockerfile.frontend copy the lockfile and run `npm ci`; main's Docker build had failed since 2026-10-25 *(docker)*
-- **Bug Fixes** — ExampleInstrumentedTest checks cy.mieek.sms instead of the Capacitor template package *(android)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -68,6 +66,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.68 | Nov 2026 | Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) · Health data admin-only, staff notes on the server, privacy notice page (todo 50) (#377) · PDF/Excel export, last editor, and the log in the semester export/import (todos 45-47) (#376) |
 | v1.18.67 | Nov 2026 | Lesson log · Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) |
 | v1.18.66 | Nov 2026 | Maintenance release |
 | v1.18.65 | Nov 2026 | NATIVE_TOGGLE reads PID files from project root · Bump minimatch to 11, glob to 14, rimraf to 6.1.4 |
