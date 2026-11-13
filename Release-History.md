@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.68<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.69<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.69 — 13 November 2026
+
+- **Bug Fixes** — Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) *(attendance)*
+
 ### v1.18.68 — 13 November 2026
 
 - **Features** — Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) *(privacy)*
@@ -54,10 +58,6 @@
 - **Features** — Sign the Lite payload and the uninstaller, harden the release signature gate (#325) *(installer)*
 - **Bug Fixes** — Lite runtime check must remove, not blank, the env vars it added (#329) *(release)*
 - **Bug Fixes** — Make the PyInstaller exclude list real and prune what Lite needs (#324) *(lite)*
-
-### v1.18.61 — 27 October 2026
-
-- **Bug Fixes** — Exports never downloaded in the APK; blob URL + `<a download>` is dropped by Android's WebView. All 12 export sites now go through `utils/downloadFile.ts`: on native, write to the app cache (@capacitor/filesystem) and open the share sheet (@capacitor/share). Web unchanged. Broken since the APK existed. *(android)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -66,6 +66,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.69 | Nov 2026 | Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) |
 | v1.18.68 | Nov 2026 | Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) · Health data admin-only, staff notes on the server, privacy notice page (todo 50) (#377) · PDF/Excel export, last editor, and the log in the semester export/import (todos 45-47) (#376) |
 | v1.18.67 | Nov 2026 | Lesson log · Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) |
 | v1.18.66 | Nov 2026 | Maintenance release |
