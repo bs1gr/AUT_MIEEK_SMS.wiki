@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.69<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->13 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.70<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->15 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,15 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.70 — 15 November 2026
+
+- **Features** — Show the real backend startup stage in NATIVE.ps1; stop restarting a running stack (#383) *(dev)*
+- **Bug Fixes** — Refusals are not logged as errors, dead refresh tokens are removed, E2E setup failures fail (#390)
+- **Bug Fixes** — The server keeps logging after its startup migrations (#387) *(logging)*
+- **Bug Fixes** — One live row per attendance period and per daily rating, enforced by the database (#386) *(attendance)*
+- **Bug Fixes** — A refresh token is not a login credential; Socket.IO connections must present an access token (#385) *(security)*
+- **Bug Fixes** — Keep the dev backend's packages in step with requirements.txt; run startup tasks unless a test is running (#384) *(dev)*
+
 ### v1.18.69 — 13 November 2026
 
 - **Bug Fixes** — Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) *(attendance)*
@@ -50,14 +59,6 @@
 - **Bug Fixes** — EdgeToEdge.enable after super.onCreate *(android)*
 - **Bug Fixes** — Trust the signing cert in LocalMachine\Root, time-box the import (#331) *(release)*
 - **Bug Fixes** — Trust the signing certificate on the CI runner (#330) *(release)*
-
-### v1.18.62 — 28 October 2026
-
-- **Features** — Run the frozen Lite as part of the installer smoke test (#328) *(release)*
-- **Features** — System-bar strips follow the app chrome; EdgeToEdge.enable in MainActivity (#326) *(android)*
-- **Features** — Sign the Lite payload and the uninstaller, harden the release signature gate (#325) *(installer)*
-- **Bug Fixes** — Lite runtime check must remove, not blank, the env vars it added (#329) *(release)*
-- **Bug Fixes** — Make the PyInstaller exclude list real and prune what Lite needs (#324) *(lite)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -66,6 +67,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.70 | Nov 2026 | Show the real backend startup stage in NATIVE.ps1; stop restarting a running stack (#383) · Refusals are not logged as errors, dead refresh tokens are removed, E2E setup failures fail (#390) · The server keeps logging after its startup migrations (#387) |
 | v1.18.69 | Nov 2026 | Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) |
 | v1.18.68 | Nov 2026 | Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) · Health data admin-only, staff notes on the server, privacy notice page (todo 50) (#377) · PDF/Excel export, last editor, and the log in the semester export/import (todos 45-47) (#376) |
 | v1.18.67 | Nov 2026 | Lesson log · Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) |
