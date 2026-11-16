@@ -1,6 +1,6 @@
 # Student Management System — Wiki
 
-**Version**: <!-- wiki-sync:version -->v1.18.71<!-- /wiki-sync:version --> (released <!-- wiki-sync:release-date -->16 November 2026<!-- /wiki-sync:release-date -->) &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
+**Version**: <!-- wiki-sync:version -->v1.18.72<!-- /wiki-sync:version --> (released <!-- wiki-sync:release-date -->16 November 2026<!-- /wiki-sync:release-date -->) &nbsp;|&nbsp; **Status**: Production Ready &nbsp;|&nbsp; **Institution**: ΜΙΕΕΚ, Limassol, Cyprus
 
 [![CI/CD Pipeline](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/ci-cd-pipeline.yml)
 [![CodeQL](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/bs1gr/AUT_MIEEK_SMS/actions/workflows/codeql.yml)
@@ -62,7 +62,7 @@ Release facts below are updated automatically after every release by the `wiki-s
 
 | Metric | Value |
 |---|---|
-| Current release | <!-- wiki-sync:version -->v1.18.71<!-- /wiki-sync:version --> |
+| Current release | <!-- wiki-sync:version -->v1.18.72<!-- /wiki-sync:version --> |
 | Windows installer size | <!-- wiki-sync:installer-size -->84 MB<!-- /wiki-sync:installer-size --> (Authenticode-signed) |
 | Android APK size | <!-- wiki-sync:apk-size -->4.0 MB<!-- /wiki-sync:apk-size --> (signed) |
 | Backend tests | ~1,120 (1,089 passed + 30 Postgres-only skipped in the last CI run) |

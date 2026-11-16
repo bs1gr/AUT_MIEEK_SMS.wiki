@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.71<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->16 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.72<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->16 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.72 — 16 November 2026
+
+- **Features** — Somebody is told when the backup fails or the server stops (#408) *(monitoring)*
+
 ### v1.18.71 — 16 November 2026
 
 - **Features** — The app makes a daily backup itself, and a backup can be restored (#407) *(backup)*
@@ -57,10 +61,6 @@
 
 - **Bug Fixes** — NATIVE_TOGGLE reads PID files from project root *(dev)*
 - **Bug Fixes** — Bump minimatch to 11, glob to 14, rimraf to 6.1.4 *(security)*
-
-### v1.18.64 — 28 October 2026
-
-- **Bug Fixes** — Docker edition's first build failed since v1.18.60 (#343) *(docker)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -69,6 +69,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.72 | Nov 2026 | Somebody is told when the backup fails or the server stops (#408) |
 | v1.18.71 | Nov 2026 | The app makes a daily backup itself, and a backup can be restored (#407) · The Alembic command-line test reads its child's output as UTF-8 (#404) · The Markdown auto-fix no longer turns a PR number into a heading, unannounced (#395) |
 | v1.18.70 | Nov 2026 | Show the real backend startup stage in NATIVE.ps1; stop restarting a running stack (#383) · Refusals are not logged as errors, dead refresh tokens are removed, E2E setup failures fail (#390) · The server keeps logging after its startup migrations (#387) |
 | v1.18.69 | Nov 2026 | Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) |
