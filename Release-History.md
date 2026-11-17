@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.72<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->16 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.73<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->17 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,15 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.73 — 17 November 2026
+
+- **Features** — A teacher is offered the form that sends a message (todo 59) (#417) *(notifications)*
+- **Bug Fixes** — The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) *(search)*
+- **Bug Fixes** — Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) *(server)*
+- **Bug Fixes** — Notifications share one state, a text equal to its key is shown, the Absence limits table fits a phone (#411) *(frontend)*
+- **Bug Fixes** — Run the changed tests alone only when nothing but test files changed (#410) *(gate)*
+- **Bug Fixes** — One slow-query limit, a bounded profiler, diagnostics that answer with login on (#409) *(server)*
+
 ### v1.18.72 — 16 November 2026
 
 - **Features** — Somebody is told when the backup fails or the server stops (#408) *(monitoring)*
@@ -56,11 +65,6 @@
 ### v1.18.66 — 12 November 2026
 
 - Maintenance release (documentation and tooling only)
-
-### v1.18.65 — 6 November 2026
-
-- **Bug Fixes** — NATIVE_TOGGLE reads PID files from project root *(dev)*
-- **Bug Fixes** — Bump minimatch to 11, glob to 14, rimraf to 6.1.4 *(security)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -69,6 +73,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.73 | Nov 2026 | A teacher is offered the form that sends a message (todo 59) (#417) · The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) · Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) |
 | v1.18.72 | Nov 2026 | Somebody is told when the backup fails or the server stops (#408) |
 | v1.18.71 | Nov 2026 | The app makes a daily backup itself, and a backup can be restored (#407) · The Alembic command-line test reads its child's output as UTF-8 (#404) · The Markdown auto-fix no longer turns a PR number into a heading, unannounced (#395) |
 | v1.18.70 | Nov 2026 | Show the real backend startup stage in NATIVE.ps1; stop restarting a running stack (#383) · Refusals are not logged as errors, dead refresh tokens are removed, E2E setup failures fail (#390) · The server keeps logging after its startup migrations (#387) |
