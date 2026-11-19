@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.74<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->19 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.75<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->19 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,13 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.75 — 19 November 2026
+
+- **Bug Fixes** — The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) *(control-panel)*
+- **Bug Fixes** — A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) *(notifications, search)*
+- **Bug Fixes** — After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) *(installer, docker)*
+- **Bug Fixes** — The wizard's information pages are right for both editions and both languages; the Docker guide and the installer's README written anew (#437) *(installer)*
+
 ### v1.18.74 — 19 November 2026
 
 - **Features** — A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) *(sessions)*
@@ -72,11 +79,6 @@
 - **Bug Fixes** — Health information is not recorded unless HEALTH_DATA_ENABLED is set (todo 50) (#379) *(privacy)*
 - **Bug Fixes** — A tab left open across an update reloads itself instead of showing "Unknown error" (#375) *(frontend)*
 - **Performance** — Cloud host speed
-
-### v1.18.67 — 13 November 2026
-
-- **Features** — Lesson log *(attendance)*
-- **Bug Fixes** — Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) *(rbac, lite)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -85,6 +87,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.75 | Nov 2026 | The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) · A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) · After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) |
 | v1.18.74 | Nov 2026 | A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) · The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) · Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) |
 | v1.18.73 | Nov 2026 | A teacher is offered the form that sends a message (todo 59) (#417) · The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) · Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) |
 | v1.18.72 | Nov 2026 | Somebody is told when the backup fails or the server stops (#408) |
