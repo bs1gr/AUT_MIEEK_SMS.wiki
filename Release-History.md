@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.73<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->17 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.74<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->19 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,22 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.74 — 19 November 2026
+
+- **Features** — A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) *(sessions)*
+- **Features** — The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) *(audit)*
+- **Features** — Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) *(accounts)*
+- **Features** — The Weight of a grade counts in the average of its category (#426) *(grades)*
+- **Features** — Two roles and "No role", a closed list of permissions, teachers import; the built-in permission list is gone (#425) *(rbac)*
+- **Bug Fixes** — The Import/Export panel of the Control Panel does what it offers (#436) *(import-export)*
+- **Bug Fixes** — The database chosen in the wizard reaches a new installation, and the uninstaller says what it deletes (#435) *(installer)*
+- **Bug Fixes** — Clear takes saved marks off for good (#433) *(attendance)*
+- **Bug Fixes** — An installer built by hand takes tracked files only; the installation guide read against the installer (#431) *(installer)*
+- **Bug Fixes** — A mark is no longer lost when the server answers late or the sheet is left before the autosave (#430) *(attendance)*
+- **Bug Fixes** — An account whose last role is revoked is left with nothing (#423) *(rbac)*
+- **Bug Fixes** — Save no longer turns an administrator into a teacher, the Permissions Catalog works for roles, and the small page repairs of todo 63 (#422) *(admin)*
+- **Bug Fixes** — An account changed to Student no longer keeps its old access, and a deleted account leaves nothing for the next one (#419) *(accounts)*
+
 ### v1.18.73 — 17 November 2026
 
 - **Features** — A teacher is offered the form that sends a message (todo 59) (#417) *(notifications)*
@@ -61,10 +77,6 @@
 
 - **Features** — Lesson log *(attendance)*
 - **Bug Fixes** — Teachers can load the Dashboard and Analytics; Lite redirects slash-less API paths (#371) *(rbac, lite)*
-
-### v1.18.66 — 12 November 2026
-
-- Maintenance release (documentation and tooling only)
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -73,6 +85,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.74 | Nov 2026 | A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) · The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) · Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) |
 | v1.18.73 | Nov 2026 | A teacher is offered the form that sends a message (todo 59) (#417) · The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) · Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) |
 | v1.18.72 | Nov 2026 | Somebody is told when the backup fails or the server stops (#408) |
 | v1.18.71 | Nov 2026 | The app makes a daily backup itself, and a backup can be restored (#407) · The Alembic command-line test reads its child's output as UTF-8 (#404) · The Markdown auto-fix no longer turns a PR number into a heading, unannounced (#395) |
