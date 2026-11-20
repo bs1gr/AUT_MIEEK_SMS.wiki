@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.75<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->19 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.76<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->20 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,14 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.76 — 20 November 2026
+
+- **Features** — The app keeps its sign-in and uses the phone's saved passwords (#446) *(android)*
+- **Bug Fixes** — 51 async write endpoints get the rate limit the guard never checked (#444) *(security)*
+- **Bug Fixes** — A request the server could not serve is no longer answered with 200 (#443) *(api)*
+- **Bug Fixes** — SQLite enforces foreign keys where its data allows it (#442) *(db)*
+- **Performance** — 230 endpoints that never await are plain def (todo 52 stage 2) (#445) *(api)*
+
 ### v1.18.75 — 19 November 2026
 
 - **Bug Fixes** — The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) *(control-panel)*
@@ -69,16 +77,6 @@
 ### v1.18.69 — 13 November 2026
 
 - **Bug Fixes** — Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) *(attendance)*
-
-### v1.18.68 — 13 November 2026
-
-- **Features** — Administrator tools for access and erasure requests, health information in the edit dialog (todo 50) (#378) *(privacy)*
-- **Features** — Health data admin-only, staff notes on the server, privacy notice page (todo 50) (#377) *(privacy)*
-- **Features** — PDF/Excel export, last editor, and the log in the semester export/import (todos 45-47) (#376) *(lesson-log)*
-- **Features** — Arm64 image build, Linux deploy files and runbook for the Oracle VM (todos 44, 48) (#373) *(cloud)*
-- **Bug Fixes** — Health information is not recorded unless HEALTH_DATA_ENABLED is set (todo 50) (#379) *(privacy)*
-- **Bug Fixes** — A tab left open across an update reloads itself instead of showing "Unknown error" (#375) *(frontend)*
-- **Performance** — Cloud host speed
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -87,6 +85,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.76 | Nov 2026 | The app keeps its sign-in and uses the phone's saved passwords (#446) · 51 async write endpoints get the rate limit the guard never checked (#444) · A request the server could not serve is no longer answered with 200 (#443) |
 | v1.18.75 | Nov 2026 | The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) · A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) · After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) |
 | v1.18.74 | Nov 2026 | A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) · The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) · Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) |
 | v1.18.73 | Nov 2026 | A teacher is offered the form that sends a message (todo 59) (#417) · The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) · Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) |
