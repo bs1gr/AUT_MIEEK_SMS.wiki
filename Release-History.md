@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.76<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->20 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.77<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->20 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.77 — 20 November 2026
+
+- **Performance** — /health no longer holds the event loop; remove the dead import validator (#447) *(api)*
+
 ### v1.18.76 — 20 November 2026
 
 - **Features** — The app keeps its sign-in and uses the phone's saved passwords (#446) *(android)*
@@ -73,10 +77,6 @@
 - **Bug Fixes** — One live row per attendance period and per daily rating, enforced by the database (#386) *(attendance)*
 - **Bug Fixes** — A refresh token is not a login credential; Socket.IO connections must present an access token (#385) *(security)*
 - **Bug Fixes** — Keep the dev backend's packages in step with requirements.txt; run startup tasks unless a test is running (#384) *(dev)*
-
-### v1.18.69 — 13 November 2026
-
-- **Bug Fixes** — Save a sheet in one request; stop re-sending the offline queue on every render (todo 51) (#380) *(attendance)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -85,6 +85,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.77 | Nov 2026 | /health no longer holds the event loop; remove the dead import validator (#447) |
 | v1.18.76 | Nov 2026 | The app keeps its sign-in and uses the phone's saved passwords (#446) · 51 async write endpoints get the rate limit the guard never checked (#444) · A request the server could not serve is no longer answered with 200 (#443) |
 | v1.18.75 | Nov 2026 | The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) · A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) · After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) |
 | v1.18.74 | Nov 2026 | A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) · The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) · Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) |
