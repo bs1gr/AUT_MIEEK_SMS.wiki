@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.78<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->21 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.79<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->21 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,16 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.79 — 21 November 2026
+
+- **Bug Fixes** — The Control Panel on the System page reads in the dark theme (#463) *(ui)*
+- **Bug Fixes** — The rest of the Updates panel reads in the light theme (#462) *(updates)*
+- **Bug Fixes** — The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) *(installer)*
+- **Bug Fixes** — After its own Update, SMS Lite starts again with the user's own rights (#460) *(lite)*
+- **Bug Fixes** — The Updates panel says what failed, in the page's language (#458) *(updates)*
+- **Bug Fixes** — Update saves the downloaded installer in the user's profile (#457) *(lite)*
+- **Bug Fixes** — The release-notes generator keeps Greek commit subjects intact (#456) *(release)*
+
 ### v1.18.78 — 21 November 2026
 
 - **Features** — A backup right before a migration changes the database (#451) *(backup)*
@@ -69,14 +79,6 @@
 ### v1.18.72 — 16 November 2026
 
 - **Features** — Somebody is told when the backup fails or the server stops (#408) *(monitoring)*
-
-### v1.18.71 — 16 November 2026
-
-- **Features** — The app makes a daily backup itself, and a backup can be restored (#407) *(backup)*
-- **Bug Fixes** — The Alembic command-line test reads its child's output as UTF-8 (#404) *(tests)*
-- **Bug Fixes** — The Markdown auto-fix no longer turns a PR number into a heading, unannounced (#395) *(gate)*
-- **Bug Fixes** — A test run starts no scheduler and loads no saved mail settings (#392) *(tests)*
-- **Performance** — The permission layer no longer holds the event loop (#393) *(rbac)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -85,6 +87,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.79 | Nov 2026 | The Control Panel on the System page reads in the dark theme (#463) · The rest of the Updates panel reads in the light theme (#462) · The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) |
 | v1.18.78 | Nov 2026 | A backup right before a migration changes the database (#451) · Readable Present/Late buttons, footer and Dashboard small text (#455) · The Database panel's backups are the application's encrypted backups (#454) |
 | v1.18.77 | Nov 2026 | /health no longer holds the event loop; remove the dead import validator (#447) |
 | v1.18.76 | Nov 2026 | The app keeps its sign-in and uses the phone's saved passwords (#446) · 51 async write endpoints get the rate limit the guard never checked (#444) · A request the server could not serve is no longer answered with 200 (#443) |
