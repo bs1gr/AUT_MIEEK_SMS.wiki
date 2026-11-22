@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.79<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->21 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.80<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->22 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,17 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.80 — 22 November 2026
+
+- **Features** — The Updates panel says what went wrong in the page's language (#471) *(updates)*
+- **Features** — A page in the background keeps SMS Lite up for up to 5 hours (#470) *(lite)*
+- **Features** — Show attendance recorded where the schedule has no lesson (#469) *(attendance)*
+- **Features** — A schedule changed mid-semester keeps the weeks already taught (#468) *(courses)*
+- **Features** — A save that changes the absence limits shows what it does first (#467) *(courses)*
+- **Features** — A course change is in the audit log, with what was there before (#466) *(courses)*
+- **Features** — Copy the VM's backups to Oracle Object Storage every 6 hours (#465) *(cloud)*
+- **Bug Fixes** — The Docker host task's rebuild starts from 'C:\Program Files\SMS' (#464) *(update)*
+
 ### v1.18.79 — 21 November 2026
 
 - **Bug Fixes** — The Control Panel on the System page reads in the dark theme (#463) *(ui)*
@@ -75,10 +86,6 @@
 - **Bug Fixes** — Notifications share one state, a text equal to its key is shown, the Absence limits table fits a phone (#411) *(frontend)*
 - **Bug Fixes** — Run the changed tests alone only when nothing but test files changed (#410) *(gate)*
 - **Bug Fixes** — One slow-query limit, a bounded profiler, diagnostics that answer with login on (#409) *(server)*
-
-### v1.18.72 — 16 November 2026
-
-- **Features** — Somebody is told when the backup fails or the server stops (#408) *(monitoring)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -87,6 +94,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.80 | Nov 2026 | The Updates panel says what went wrong in the page's language (#471) · A page in the background keeps SMS Lite up for up to 5 hours (#470) · Show attendance recorded where the schedule has no lesson (#469) |
 | v1.18.79 | Nov 2026 | The Control Panel on the System page reads in the dark theme (#463) · The rest of the Updates panel reads in the light theme (#462) · The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) |
 | v1.18.78 | Nov 2026 | A backup right before a migration changes the database (#451) · Readable Present/Late buttons, footer and Dashboard small text (#455) · The Database panel's backups are the application's encrypted backups (#454) |
 | v1.18.77 | Nov 2026 | /health no longer holds the event loop; remove the dead import validator (#447) |
