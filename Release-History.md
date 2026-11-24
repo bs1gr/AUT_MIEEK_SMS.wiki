@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.80<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->22 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.81<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->24 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,30 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.81 — 24 November 2026
+
+- **Features** — A course shows its final grade once its Final Exam is graded, its average before (todo 83, first part) (#500) *(students)*
+- **Features** — A teacher marks a Midterm or Final Exam grade as the retake, which replaces the earlier sitting (todo 80) (#497) *(grades)*
+- **Features** — Strengths and difficulties by category across courses (todo 75 stage 3) (#486) *(analytics)*
+- **Features** — The grade sheets page, one click from Reports, Grading and Analytics (todo 75 stage 2) (#485) *(reports)*
+- **Features** — Grade sheets of a course as JSON, PDF and Excel (todo 75 stage 1) (#484) *(reports)*
+- **Bug Fixes** — The student report and Analytics' exam ranking read a course as the final grade does (todo 83, second part) (#501) *(reports)*
+- **Bug Fixes** — A student failed on the absence limit or a final retake under 50 is kept out of the semester archive (todo 85) (#499) *(archive)*
+- **Bug Fixes** — An Excused day closes Rate as an Absent one does, and its saved ratings are cleared (todo 78 point 2) (#498) *(attendance)*
+- **Bug Fixes** — A semester file's statuses are stored as the pages write them, every file names them alike (todo 78 points 1 and 3) (#496) *(attendance)*
+- **Bug Fixes** — The page says which language it is in, so Greek capitals lose their accents (todo 76) (#495) *(i18n)*
+- **Bug Fixes** — A final quiz or a final presentation is coursework, not the final exam (todo 86) (#494) *(grades)*
+- **Bug Fixes** — An inactive student's view shows their courses instead of failing (todo 84) (#493) *(analytics)*
+- **Bug Fixes** — A course import keeps the rule names and every rule (todo 81) (#492) *(imports)*
+- **Bug Fixes** — An edit moves a grade to another category or renames it (todo 82) (#491) *(grades)*
+- **Bug Fixes** — A final grade no rule makes counts the Weight, an exam's latest sitting and the absence penalty, on every page (todo 77 point 3) (#490) *(grades)*
+- **Bug Fixes** — Rule names match their grades whatever the spelling, an exam counts one grade, continuous assessment takes the course's tasks (todo 77 point 2) (#489) *(grades)*
+- **Bug Fixes** — The checkpoint reads a Greek file name in any console (todo 79) (#488) *(gate)*
+- **Bug Fixes** — A Late counts as attended everywhere, its number shown for the evaluation (todo 77 point 1) (#487) *(attendance)*
+- **Bug Fixes** — Run the markdownlint version the lockfile pins, without a prompt (#474) *(gate)*
+- **Bug Fixes** — The load test sends real requests, and its failure shows (#473) *(ci)*
+- **Bug Fixes** — The startup display shows every stage, also on a busy PC (#472) *(dev)*
+
 ### v1.18.80 — 22 November 2026
 
 - **Features** — The Updates panel says what went wrong in the page's language (#471) *(updates)*
@@ -77,15 +101,6 @@
 - **Bug Fixes** — An account whose last role is revoked is left with nothing (#423) *(rbac)*
 - **Bug Fixes** — Save no longer turns an administrator into a teacher, the Permissions Catalog works for roles, and the small page repairs of todo 63 (#422) *(admin)*
 - **Bug Fixes** — An account changed to Student no longer keeps its old access, and a deleted account leaves nothing for the next one (#419) *(accounts)*
-
-### v1.18.73 — 17 November 2026
-
-- **Features** — A teacher is offered the form that sends a message (todo 59) (#417) *(notifications)*
-- **Bug Fixes** — The Search page sorts, pages and filters, and finds a Greek name; the Students page says when its list could not be loaded (todo 60) (#416) *(search)*
-- **Bug Fixes** — Migrations.log goes to logs/, the N+1 detector counts per request, psutil is asked for names it knows (#412) *(server)*
-- **Bug Fixes** — Notifications share one state, a text equal to its key is shown, the Absence limits table fits a phone (#411) *(frontend)*
-- **Bug Fixes** — Run the changed tests alone only when nothing but test files changed (#410) *(gate)*
-- **Bug Fixes** — One slow-query limit, a bounded profiler, diagnostics that answer with login on (#409) *(server)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -94,6 +109,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.81 | Nov 2026 | A course shows its final grade once its Final Exam is graded, its average before (todo 83, first part) (#500) · A teacher marks a Midterm or Final Exam grade as the retake, which replaces the earlier sitting (todo 80) (#497) · Strengths and difficulties by category across courses (todo 75 stage 3) (#486) |
 | v1.18.80 | Nov 2026 | The Updates panel says what went wrong in the page's language (#471) · A page in the background keeps SMS Lite up for up to 5 hours (#470) · Show attendance recorded where the schedule has no lesson (#469) |
 | v1.18.79 | Nov 2026 | The Control Panel on the System page reads in the dark theme (#463) · The rest of the Updates panel reads in the light theme (#462) · The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) |
 | v1.18.78 | Nov 2026 | A backup right before a migration changes the database (#451) · Readable Present/Late buttons, footer and Dashboard small text (#455) · The Database panel's backups are the application's encrypted backups (#454) |
