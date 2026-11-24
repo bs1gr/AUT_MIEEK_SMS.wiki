@@ -27,4 +27,4 @@
 
 ---
 
-**<!-- wiki-sync:version -->v1.18.81<!-- /wiki-sync:version -->** · [Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases) · [Issues](https://github.com/bs1gr/AUT_MIEEK_SMS/issues)
+**<!-- wiki-sync:version -->v1.18.82<!-- /wiki-sync:version -->** · [Releases](https://github.com/bs1gr/AUT_MIEEK_SMS/releases) · [Issues](https://github.com/bs1gr/AUT_MIEEK_SMS/issues)

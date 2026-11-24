@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.81<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->24 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.82<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->25 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,16 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.82 — 25 November 2026
+
+- **Features** — Utils → Reports shows each report page once (todo 75 stage 6, the tidy) (#507) *(reports)*
+- **Features** — The report builder keeps every filter and its sort, picks courses and categories, saves and downloads in one click (todo 75 stage 5) (#506) *(reports)*
+- **Features** — The export follows the filters on screen, with the students and their categories (todo 75 stage 4) (#504) *(analytics)*
+- **Features** — A student who fails a course is recorded as failed at the archive run and takes it again fresh (todo 87) (#503) *(archive)*
+- **Bug Fixes** — The form keeps what is typed for the next grade while the list is read again (#508) *(grading)*
+- **Bug Fixes** — A custom report's saved sort applies, several filters on one field work, its CSV keeps Greek in Excel, the GPA templates use the percent scale (todo 75 stage 5) (#505) *(reports)*
+- **Bug Fixes** — The Semester Archive preview answers for a student failed on the absence limit or a final retake (#502) *(archive)*
+
 ### v1.18.81 — 24 November 2026
 
 - **Features** — A course shows its final grade once its Final Exam is graded, its average before (todo 83, first part) (#500) *(students)*
@@ -85,22 +95,6 @@
 - **Bug Fixes** — A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) *(notifications, search)*
 - **Bug Fixes** — After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) *(installer, docker)*
 - **Bug Fixes** — The wizard's information pages are right for both editions and both languages; the Docker guide and the installer's README written anew (#437) *(installer)*
-
-### v1.18.74 — 19 November 2026
-
-- **Features** — A semester's session file is the teacher's too, and an import knows a grade by its category as well (#432) *(sessions)*
-- **Features** — The audit log names who made a change, has a line for every change of an account, a role or a permission, and a page shows it (#428) *(audit)*
-- **Features** — Every account changes its own password, an account without a role is told so, and the Quick Guide says what the pages do (#427) *(accounts)*
-- **Features** — The Weight of a grade counts in the average of its category (#426) *(grades)*
-- **Features** — Two roles and "No role", a closed list of permissions, teachers import; the built-in permission list is gone (#425) *(rbac)*
-- **Bug Fixes** — The Import/Export panel of the Control Panel does what it offers (#436) *(import-export)*
-- **Bug Fixes** — The database chosen in the wizard reaches a new installation, and the uninstaller says what it deletes (#435) *(installer)*
-- **Bug Fixes** — Clear takes saved marks off for good (#433) *(attendance)*
-- **Bug Fixes** — An installer built by hand takes tracked files only; the installation guide read against the installer (#431) *(installer)*
-- **Bug Fixes** — A mark is no longer lost when the server answers late or the sheet is left before the autosave (#430) *(attendance)*
-- **Bug Fixes** — An account whose last role is revoked is left with nothing (#423) *(rbac)*
-- **Bug Fixes** — Save no longer turns an administrator into a teacher, the Permissions Catalog works for roles, and the small page repairs of todo 63 (#422) *(admin)*
-- **Bug Fixes** — An account changed to Student no longer keeps its old access, and a deleted account leaves nothing for the next one (#419) *(accounts)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -109,6 +103,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.82 | Nov 2026 | Utils → Reports shows each report page once (todo 75 stage 6, the tidy) (#507) · The report builder keeps every filter and its sort, picks courses and categories, saves and downloads in one click (todo 75 stage 5) (#506) · The export follows the filters on screen, with the students and their categories (todo 75 stage 4) (#504) |
 | v1.18.81 | Nov 2026 | A course shows its final grade once its Final Exam is graded, its average before (todo 83, first part) (#500) · A teacher marks a Midterm or Final Exam grade as the retake, which replaces the earlier sitting (todo 80) (#497) · Strengths and difficulties by category across courses (todo 75 stage 3) (#486) |
 | v1.18.80 | Nov 2026 | The Updates panel says what went wrong in the page's language (#471) · A page in the background keeps SMS Lite up for up to 5 hours (#470) · Show attendance recorded where the schedule has no lesson (#469) |
 | v1.18.79 | Nov 2026 | The Control Panel on the System page reads in the dark theme (#463) · The rest of the Updates panel reads in the light theme (#462) · The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) |
