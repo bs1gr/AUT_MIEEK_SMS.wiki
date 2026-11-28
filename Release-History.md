@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.82<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->25 November 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.83<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->28 November 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,11 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.83 — 28 November 2026
+
+- **Features** — List only the courses taught on the selected day (#511) *(attendance)*
+- **Bug Fixes** — Hold pypdf below 7.2 for the report PDF tests (#510) *(deps)*
+
 ### v1.18.82 — 25 November 2026
 
 - **Features** — Utils → Reports shows each report page once (todo 75 stage 6, the tidy) (#507) *(reports)*
@@ -88,13 +93,6 @@
 - **Bug Fixes** — A request the server could not serve is no longer answered with 200 (#443) *(api)*
 - **Bug Fixes** — SQLite enforces foreign keys where its data allows it (#442) *(db)*
 - **Performance** — 230 endpoints that never await are plain def (todo 52 stage 2) (#445) *(api)*
-
-### v1.18.75 — 19 November 2026
-
-- **Bug Fixes** — The Updates tab sends the login token, so the update check no longer answers 403 in the Docker edition (#441) *(control-panel)*
-- **Bug Fixes** — A message says who sent it, recipients by name, in-app preference honoured, deleted notifications removed; search folds separate accent marks (#440) *(notifications, search)*
-- **Bug Fixes** — After Docker's cleanup SMS comes back; every text of the wizard in both languages; older installer notes, unused pages, CI step (#438) *(installer, docker)*
-- **Bug Fixes** — The wizard's information pages are right for both editions and both languages; the Docker guide and the installer's README written anew (#437) *(installer)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -103,6 +101,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.83 | Nov 2026 | List only the courses taught on the selected day (#511) · Hold pypdf below 7.2 for the report PDF tests (#510) |
 | v1.18.82 | Nov 2026 | Utils → Reports shows each report page once (todo 75 stage 6, the tidy) (#507) · The report builder keeps every filter and its sort, picks courses and categories, saves and downloads in one click (todo 75 stage 5) (#506) · The export follows the filters on screen, with the students and their categories (todo 75 stage 4) (#504) |
 | v1.18.81 | Nov 2026 | A course shows its final grade once its Final Exam is graded, its average before (todo 83, first part) (#500) · A teacher marks a Midterm or Final Exam grade as the retake, which replaces the earlier sitting (todo 80) (#497) · Strengths and difficulties by category across courses (todo 75 stage 3) (#486) |
 | v1.18.80 | Nov 2026 | The Updates panel says what went wrong in the page's language (#471) · A page in the background keeps SMS Lite up for up to 5 hours (#470) · Show attendance recorded where the schedule has no lesson (#469) |
