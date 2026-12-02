@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.84<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->2 December 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.85<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->2 December 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.85 — 2 December 2026
+
+- **Bug Fixes** — Change-password form says why the server refuses (todo 89) (#537) *(frontend)*
+
 ### v1.18.84 — 2 December 2026
 
 - **Bug Fixes** — Add Course saves without the year box being edited (#533) *(courses)*
@@ -91,10 +95,6 @@
 - **Bug Fixes** — Remove the readable copies older builds left beside encrypted backups (#453) *(backup)*
 - **Bug Fixes** — Sign-in settings, credential import and update install need a signed-in admin (#450) *(control)*
 - **Bug Fixes** — Backups and restore need a signed-in administrator, also on the PC itself (#449) *(control)*
-
-### v1.18.77 — 20 November 2026
-
-- **Performance** — /health no longer holds the event loop; remove the dead import validator (#447) *(api)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -103,6 +103,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.85 | Dec 2026 | Change-password form says why the server refuses (todo 89) (#537) |
 | v1.18.84 | Dec 2026 | Add Course saves without the year box being edited (#533) · A second start opens the running SMS Lite, and only a hung one is stopped (#532) · Rebuild hidden and unattended after an update (#531) |
 | v1.18.83 | Nov 2026 | List only the courses taught on the selected day (#511) · Hold pypdf below 7.2 for the report PDF tests (#510) |
 | v1.18.82 | Nov 2026 | Utils → Reports shows each report page once (todo 75 stage 6, the tidy) (#507) · The report builder keeps every filter and its sort, picks courses and categories, saves and downloads in one click (todo 75 stage 5) (#506) · The export follows the filters on screen, with the students and their categories (todo 75 stage 4) (#504) |
