@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.86<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->3 December 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.87<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->3 December 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,10 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.87 — 3 December 2026
+
+- **Bug Fixes** — Updates timeline on Docker leaves out SMS Lite's installer lines (#540) *(frontend)*
+
 ### v1.18.86 — 3 December 2026
 
 - **Bug Fixes** — Updates page checks again after a Docker update (#539) *(frontend)*
@@ -80,16 +84,6 @@
 - **Features** — A course change is in the audit log, with what was there before (#466) *(courses)*
 - **Features** — Copy the VM's backups to Oracle Object Storage every 6 hours (#465) *(cloud)*
 - **Bug Fixes** — The Docker host task's rebuild starts from 'C:\Program Files\SMS' (#464) *(update)*
-
-### v1.18.79 — 21 November 2026
-
-- **Bug Fixes** — The Control Panel on the System page reads in the dark theme (#463) *(ui)*
-- **Bug Fixes** — The rest of the Updates panel reads in the light theme (#462) *(updates)*
-- **Bug Fixes** — The code uses the uninstall entry Inno Setup creates; No keeps the settings (#461) *(installer)*
-- **Bug Fixes** — After its own Update, SMS Lite starts again with the user's own rights (#460) *(lite)*
-- **Bug Fixes** — The Updates panel says what failed, in the page's language (#458) *(updates)*
-- **Bug Fixes** — Update saves the downloaded installer in the user's profile (#457) *(lite)*
-- **Bug Fixes** — The release-notes generator keeps Greek commit subjects intact (#456) *(release)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -98,6 +92,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.87 | Dec 2026 | Updates timeline on Docker leaves out SMS Lite's installer lines (#540) |
 | v1.18.86 | Dec 2026 | Updates page checks again after a Docker update (#539) |
 | v1.18.85 | Dec 2026 | Change-password form says why the server refuses (todo 89) (#537) |
 | v1.18.84 | Dec 2026 | Add Course saves without the year box being edited (#533) · A second start opens the running SMS Lite, and only a hung one is stopped (#532) · Rebuild hidden and unattended after an update (#531) |
