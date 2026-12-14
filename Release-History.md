@@ -4,7 +4,7 @@
 
 ---
 
-**Current release: <!-- wiki-sync:version -->v1.18.87<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->3 December 2026<!-- /wiki-sync:release-date -->
+**Current release: <!-- wiki-sync:version -->v1.18.88<!-- /wiki-sync:version -->** — <!-- wiki-sync:release-date -->14 December 2026<!-- /wiki-sync:release-date -->
 
 > The *Recent Releases* section and new rows in the milestones table are generated automatically from [`CHANGELOG.md`](https://github.com/bs1gr/AUT_MIEEK_SMS/blob/main/CHANGELOG.md) after every release by the `wiki-sync` workflow. Existing milestone rows can be edited by hand; they are never overwritten.
 
@@ -13,6 +13,13 @@
 ## Recent Releases
 
 <!-- wiki-sync:recent-releases -->
+### v1.18.88 — 14 December 2026
+
+- **Bug Fixes** — Remove POST /control/api/operations/exit-all (#560) *(control)*
+- **Bug Fixes** — SMS Lite comes back after its own Update; Setup starts it without admin rights (#559) *(lite)*
+- **Bug Fixes** — The two pull_request_target workflows run on pull_request (#542) *(ci)*
+- **Bug Fixes** — The backend tests start an ordinary pwsh, not the Microsoft Store edition (#541) *(tests)*
+
 ### v1.18.87 — 3 December 2026
 
 - **Bug Fixes** — Updates timeline on Docker leaves out SMS Lite's installer lines (#540) *(frontend)*
@@ -73,17 +80,6 @@
 - **Bug Fixes** — Run the markdownlint version the lockfile pins, without a prompt (#474) *(gate)*
 - **Bug Fixes** — The load test sends real requests, and its failure shows (#473) *(ci)*
 - **Bug Fixes** — The startup display shows every stage, also on a busy PC (#472) *(dev)*
-
-### v1.18.80 — 22 November 2026
-
-- **Features** — The Updates panel says what went wrong in the page's language (#471) *(updates)*
-- **Features** — A page in the background keeps SMS Lite up for up to 5 hours (#470) *(lite)*
-- **Features** — Show attendance recorded where the schedule has no lesson (#469) *(attendance)*
-- **Features** — A schedule changed mid-semester keeps the weeks already taught (#468) *(courses)*
-- **Features** — A save that changes the absence limits shows what it does first (#467) *(courses)*
-- **Features** — A course change is in the audit log, with what was there before (#466) *(courses)*
-- **Features** — Copy the VM's backups to Oracle Object Storage every 6 hours (#465) *(cloud)*
-- **Bug Fixes** — The Docker host task's rebuild starts from 'C:\Program Files\SMS' (#464) *(update)*
 <!-- /wiki-sync:recent-releases -->
 
 ---
@@ -92,6 +88,7 @@
 
 | Version | Date | Key Milestone |
 |---|---|---|
+| v1.18.88 | Dec 2026 | Remove POST /control/api/operations/exit-all (#560) · SMS Lite comes back after its own Update; Setup starts it without admin rights (#559) · The two pull_request_target workflows run on pull_request (#542) |
 | v1.18.87 | Dec 2026 | Updates timeline on Docker leaves out SMS Lite's installer lines (#540) |
 | v1.18.86 | Dec 2026 | Updates page checks again after a Docker update (#539) |
 | v1.18.85 | Dec 2026 | Change-password form says why the server refuses (todo 89) (#537) |
